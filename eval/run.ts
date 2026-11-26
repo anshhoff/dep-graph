@@ -21,6 +21,13 @@
  * 4. DOCUMENTED PRECURSORS. Edges the catalog authors wrote themselves ("use TOOL_X to get the id
  *    first"), extracted by a fixed rule; reports how many the graph contains.
  *
+ * AMENDMENT (after the first judged run, commit 9021fda): the producer cards listed output fields
+ * depth-first with a 70-field cap, so for large schemas the judge never saw top-level fields such as
+ * CREATE_A_PULL_REQUEST.number. Cards now list fields breadth-first (top level first) up to 300 and
+ * say how many were left out. Sample, seed, prompts and judges are unchanged. Every item whose card
+ * text changed is re-judged by both judges regardless of its earlier verdict; unchanged cards keep
+ * their cached verdicts. First-run results are kept in eval/results.v1.json.
+ *
  * Judgments are cached in eval/judgments.json (committed), so re-running reproduces the numbers
  * offline. Delete that file to re-judge from scratch with your own credentials.
  */
