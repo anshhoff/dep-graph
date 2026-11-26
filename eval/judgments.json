@@ -18,6 +18,22 @@
    "user_provided": false
   }
  },
+ "01c8606835d8634b3c83b7e8efc06a12997ab829": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_LIST_BRANCHES outputs branch names, not tag names; branches and tags are different Git entities."
+  }
+ },
+ "01d306015e2fd6c9827bb0f6497203be84ae1ca2": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_PULL_REQUESTS outputs 'pull_requests[].number' (integer) which matches the required 'pull_number' input (integer) for GITHUB_LIST_COMMITS_ON_A_PULL_REQUEST."
+  }
+ },
  "0243dc7b5c269c84d9a945654eb61e8b53f5d800": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -50,6 +66,14 @@
    "user_provided": false
   }
  },
+ "02aa9530aeb1109562d364b8fe463554dfd3be00": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].name (string) which matches the repo input requirement, and can be called without already knowing the repo name."
+  }
+ },
  "02ffa99172f0bd2a1c1afb9fe5a40931b1a083f1": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -66,12 +90,36 @@
    "reason": "PRODUCER outputs teams[].slug which matches the team_slug string input needed by CONSUMER, and PRODUCER can be called with only org."
   }
  },
+ "03568189509b004bea2359dd4b2c5eca9898d4a8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires owner as input, so it cannot be called without already knowing the owner value."
+  }
+ },
+ "0366b36a7d585f0f36e8673100e9598606d86097": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name that can be used as the repo input."
+  }
+ },
  "037ea91924fb6147b00ce882d540cd3bb54fdbe8": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs login (the user's username) which is a valid owner identifier for CONSUMER."
+  }
+ },
+ "03a8b43a980714dc1573c4474f225b304b4c3633": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs environments[].name which is the environment name that can be passed to CONSUMER's environment_name input."
   }
  },
  "03c2fd02a1aeaf635a870220b1b2e675498dda21": {
@@ -127,6 +175,22 @@
    "reason": "The PRODUCER's output contains 'slug' which is a string representing the team's slug, a valid value for the 'team_slug' input of the CONSUMER, and the PRODUCER can be called without already knowing this value."
   }
  },
+ "0461569566e5f0c525acab30db4dcd4d0f7ac5b3": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is the repository name needed for CONSUMER's repo input, and requires no inputs."
+  }
+ },
+ "046187ce0a4db42b4c999aa348c405b9a06712ff": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_LIST_REPOSITORY_INVITATIONS requires 'repo' as input, so it cannot be called without already knowing the repository name."
+  }
+ },
  "046be920a18893bde1f7f71c0924cde4506e2bbb": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -161,6 +225,14 @@
     "GITHUB_FIND_PULL_REQUESTS"
    ],
    "user_provided": false
+  }
+ },
+ "04abf69b7804f41060dd199b3a543edfc60066c9": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER lists GitHub Actions secrets but CONSUMER needs a Dependabot secret name, which are different secret types."
   }
  },
  "04cb19c07e805207e8859e33b575ab42a2047a27": {
@@ -277,6 +349,14 @@
    "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value it would provide."
   }
  },
+ "063708cbf8f5108d12594ec3977317f60082efab": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value needed for the consumer."
+  }
+ },
  "064c6786c539d269f7eceec5812b5e03a084a97b": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -389,6 +469,14 @@
    "reason": "PRODUCER outputs repositories[].owner.login which is a username/organization login string that can be used as the owner input for CONSUMER."
   }
  },
+ "08bac89231854d0fc19f658137497e98ce23c999": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it already needs the value it would provide, creating a circular dependency."
+  }
+ },
  "08c22c72c0a75c15f46d61a2b0e552282a6c06cd": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -427,6 +515,22 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_CREATE_AN_ORGANIZATION_PROJECT creates a classic project and returns its id (integer), which can be used as project_id for checking permissions on that newly created project."
+  }
+ },
+ "094f8578563e8ac3b845ac95f88ab724c2d0a7fa": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type, and can be called without already knowing the repo name."
+  }
+ },
+ "09594b11845121522a0a05f0e2b5fce892d8ee6d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
   }
  },
  "09767cfbe59d144bd13f4447cbbb2bcb47e2c854": {
@@ -512,6 +616,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The producer outputs items[].number which is an issue number that can be used as issue_number for the consumer."
+  }
+ },
+ "0a719ed38fdfc17082d667d8836ff941366728dd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is the organization name/identifier needed for the org input, and requires no inputs."
   }
  },
  "0a72b4b5384a423fbea670f9654678cbf9247a5f": {
@@ -602,6 +714,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a string repository name, matching the required 'repo' input."
   }
  },
+ "0bf4309f8558ba20814f5bc7017538409ba75f8e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires repo as input, which is the same value CONSUMER needs, violating condition 2."
+  }
+ },
  "0c00bae14a4b834abe8644f90b1abde73bd6deb9": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -624,6 +744,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output contains 'gists[].id' (string) which is a valid value for the 'gist_id' input (string) of the CONSUMER, and the PRODUCER can be called without knowing this value."
+  }
+ },
+ "0ca45862001ba0bab35013e09146e4f5189eb592": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with just username."
   }
  },
  "0ca860085dd483b140d88f2fff8a9c06fc8028db": {
@@ -682,6 +810,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type for GITHUB_GET_CUSTOM_DEPLOYMENT_PROTECTION_RULE."
   }
  },
+ "0e6530a174b0239d76582dd2367377f64b5ffe66": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER requires only username (not org) and returns organizations[].login which is the organization name needed for the 'org' parameter."
+  }
+ },
  "0e6be27cbe3e1ed81d1dc8a03eba218de685f429": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -712,6 +848,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs issues[].user.node_id (string) which is a valid GitHub user node ID for CONSUMER's userId requirement."
+  }
+ },
+ "0f2f23315c02ff73c5fc9680a7584a75f77eb4c5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is a valid organization name for the 'org' input."
   }
  },
  "0f68da39cd4f60407cc85be16824ffc96c7e7c4e": {
@@ -748,6 +892,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs source.branch (string) which is a valid branch name for CONSUMER's branch input."
+  }
+ },
+ "0fe0251362663c726f80b08b1bc79909b31c6033": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "101eaf315680d6cc4410fd514574d5dde5f368a0": {
@@ -795,12 +947,28 @@
    "reason": "The PRODUCER's output field 'number' refers to a code scanning alert number, not an issue number, which is required by the CONSUMER."
   }
  },
+ "1135f85473965e84cebd2592f777ecbc5fa50647": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name string needed for the repo input, and requires no inputs."
+  }
+ },
  "11665726d9e03b4eed6cca29a3009c591c0564a1": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs 'items[].number' (integer) which is the issue number, matching CONSUMER's required 'issue_number' (integer)."
+  }
+ },
+ "117d872acdc08ef5130956151b13030950eb0e8d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires org as input, so it cannot be called without already knowing the org value needed by CONSUMER."
   }
  },
  "11a3265dd652e9397d1fdbddcaf292a4fd6853a5": {
@@ -881,6 +1049,14 @@
   "result": {
    "verdict": "no",
    "reason": "PRODUCER requires 'repo' as input, so it cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
+ "12944278f05f0539d123f41aa815d7475c152d4d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_PULL_REQUEST requires 'pull_number' as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "12cbf313fc68c63720f36be1cc3e7cf6d8929241": {
@@ -1061,6 +1237,14 @@
    "user_provided": true
   }
  },
+ "1483ef456946e2b130d2f08e0004bf500080ed67": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires owner and repo as inputs, so it cannot be called without already knowing the owner value."
+  }
+ },
  "149412222bc817a5b635d9dcff710e7387aaf889": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -1107,6 +1291,14 @@
   "result": {
    "verdict": "no",
    "reason": "GITHUB_CREATE_A_PULL_REQUEST outputs 'id' (integer) but not 'pull_number' or 'number', so there is no field that provides the pull request number needed by the consumer."
+  }
+ },
+ "15250688bcd8c085a2240e43ae820d3eb6763ab5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs runners[].id as integer matching runner_id requirement, and can be called with owner and repo without needing runner_id."
   }
  },
  "153f3c10d166009abb02db42d527c919b9e9568e": {
@@ -1187,6 +1379,14 @@
    "user_provided": false
   }
  },
+ "16b53dd922dd77f435434c31554dad85b75f9495": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is a username/login that can be used as the owner input."
+  }
+ },
  "16c2657b96429fb19fcb8af9adab874cec7a423e": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -1257,6 +1457,14 @@
    "reason": "PRODUCER outputs repositories[].owner.login which is a username/login string that can be used as the owner input for CONSUMER."
   }
  },
+ "1876c8f26852f6dd8528cec211ff863703918f12": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a valid repository name for the 'repo' input."
+  }
+ },
  "189998cd22de60f89dc52cecbbe18bac663bd5cd": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -1297,6 +1505,14 @@
    "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid account owner identifier for CONSUMER's owner input, and PRODUCER only requires username which is not the owner value."
   }
  },
+ "1996f1308fb96fdbbd2fd444e228b02a1af93754": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name (repository name) which matches the repo input requirement, and can be called with only the required 'q' parameter."
+  }
+ },
  "199a01abe728624adf46ad213392cfd3aa7bfb93": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -1335,6 +1551,22 @@
    "reason": "The 'slug' field from GITHUB_CREATE_A_TEAM output is a string and represents the URL-friendly identifier for the team, which is a valid input for 'team_slug' in GITHUB_REMOVE_A_REPOSITORY_FROM_A_TEAM, and GITHUB_CREATE_A_TEAM can be called with 'org' and 'name' which are not dependent on 'team_slug'."
   }
  },
+ "1a1cfbd797b689b06b7d3947c4159dd88e26f20b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs 'name' field (repository name) which matches the 'repo' input requirement, and PRODUCER requires only owner and repo inputs (not the repo name itself as output)."
+  }
+ },
+ "1a6293e6bea3405224ef6ccec6d7f43d33d75a1d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is the repository name, satisfying the 'repo' input requirement for GITHUB_CREATE_AN_ISSUE_COMMENT."
+  }
+ },
  "1a8e2c19861b585595ad878eb78f83e200696aef": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -1357,6 +1589,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output contains 'id' (integer) which is a valid value for the CONSUMER's 'release_id' (integer), and the PRODUCER can be called independently."
+  }
+ },
+ "1b0bfc8fd8d20bdcdc13db47e0120662624e4f57": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_TAG outputs 'tag' (string) which is the tag name, matching the required 'tag_name' (string) input."
   }
  },
  "1b7af71d78ca492ebbdea29da13891e400716b23": {
@@ -1389,6 +1629,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs 'releases[].id' (integer) which is the release identifier matching the 'release_id' input requirement of CONSUMER, and PRODUCER can be called without knowing the release_id."
+  }
+ },
+ "1bc9de628995671fbf1cc391647d3863cd933735": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs 'login' field which is the authenticated user's login name and can serve as the 'owner' input for repositories they own."
   }
  },
  "1bce380eae33f08490b004cd6772fdeb048d3315": {
@@ -1437,6 +1685,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login (string) which matches the org requirement for GITHUB_GET_TEAM_MEMBERS, and the list can be retrieved without knowing the org name in advance."
+  }
+ },
+ "1d1d9c56ce5a874d74470742244141abe48a93f7": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is the username/organization name needed for the owner input, and requires no inputs."
   }
  },
  "1dac60b65ffdea0bdb427687bad1c0b74acc260f": {
@@ -1564,6 +1820,14 @@
    "user_provided": false
   }
  },
+ "1f63e18ecad94127729e1528aa7ac19a339a0a8f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_PACKAGES_FOR_A_USER outputs packages[].name which is a package name string, matching the required 'package_name' input type, and can be called without already knowing the package name."
+  }
+ },
  "1f6a6eb510ee1a2bffe659eb5eccb282528afc48": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -1618,6 +1882,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name (the repository name) which can be passed as the 'repo' input, and requires no inputs to call."
+  }
+ },
+ "1fde71dd7788afc5d08b39d736b96712a8d8634e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].owner.login which is a valid owner string and can be called with just org."
   }
  },
  "2015796aa93278ddfce304a4930161afe83665d2": {
@@ -1688,6 +1960,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].owner.login which is a username/organization name, matching the owner input requirement, though it requires username input."
+  }
+ },
+ "21a4645374951aa21b9fabf6113c0f9affa05922": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires org as input, which is the same value CONSUMER needs, creating a circular dependency."
   }
  },
  "21c40721e2eb6ab9864e1fbef5b70d93d3128d8a": {
@@ -1773,6 +2053,14 @@
    "reason": "PRODUCER adds an item to a user-owned project but CONSUMER requires an organization-owned project item_id, which are different project types."
   }
  },
+ "2399106f875305aa73c9aa0bb77b254727d99cac": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type for GITHUB_DELETE_REPO_CODESPACE_SECRET_BY_NAME."
+  }
+ },
  "239b3a1f5a9edac4645bb3625fad97cf3548a424": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -1803,6 +2091,22 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_TEAM_PROJECTS outputs projects[].id as integer, matching the required 'project_id' integer input type."
+  }
+ },
+ "2474f9c31530ff0aef9179d4246e3bb957fefefb": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_AN_ORGANIZATION requires 'org' as input, so it cannot be called without already knowing the organization name."
+  }
+ },
+ "247fd1534f59a67f60da40c17cb5a0ff2c7ff79b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_PROJECT_COLUMNS outputs 'columns[].id' which is an integer column identifier, matching the 'column_id' input requirement, and can be called without already knowing the column_id."
   }
  },
  "24bc2ffc638090454522b68b87452ae7539f5c59": {
@@ -1905,6 +2209,22 @@
    "reason": "GITHUB_LIST_MILESTONES outputs milestones[].number (integer) which is the milestone identifier needed, and doesn't require knowing the milestone_number beforehand."
   }
  },
+ "266143e7aa59603303c25f52075035e82d7721ba": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].owner.login which is a valid owner string and requires no inputs."
+  }
+ },
+ "2688a86c71e1a971eea1854e409b76f489fcc116": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is the organization name/identifier needed for the org input, and requires no inputs."
+  }
+ },
  "26abdfae6aa854e60f8874268832398c4f496715": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -1945,12 +2265,28 @@
    "reason": "PRODUCER outputs repositories[].name (string) which matches the repo input requirement, and can be called with just username."
   }
  },
+ "27c2334583bb221266182f7a6c572a0327307d8d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is the organization name/login, matching the required string 'org' input for CONSUMER, and PRODUCER requires no inputs."
+  }
+ },
  "27ccb2f25f2f746dda5d102d31f3a771c406a096": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs secrets[].name for Dependabot secrets which matches the secret_name input needed by CONSUMER, and PRODUCER only requires org which doesn't depend on secret_name."
+  }
+ },
+ "27cf7889689bdb311b5f8b6ccdefdd858f305fc7": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_COMMENTS_FOR_A_PULL_REQUEST_REVIEW outputs comments[].id (integer) which matches the required comment_id input type, and the producer can be called without knowing the comment_id."
   }
  },
  "27d1d39ee0fcb587f178d0ad02c2e46b5fc8988d": {
@@ -1967,6 +2303,14 @@
   "result": {
    "verdict": "no",
    "reason": "The producer's output does not contain a field named 'team_slug' or an equivalent identifier that can be used as a team slug."
+  }
+ },
+ "2807b4f00750b3ee5033a46d7c85edcfbfe5f62f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires owner as input, so you must already know the owner value before calling it."
   }
  },
  "2848bafb74566f4e5fbf94070d0cd5deb37677a7": {
@@ -1991,6 +2335,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs organizations[].login (string) which is an organization name matching CONSUMER's owner input requirement, and PRODUCER requires no inputs."
+  }
+ },
+ "286ff0cc59f1a65f84f323c20dbc24dad9532fa1": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_USERS outputs users[].login which is a GitHub username (handle) matching the required string type for the username input, and the producer requires no inputs."
   }
  },
  "28b7bbef48c4244b76a7b0c5670d55d99653fb12": {
@@ -2031,6 +2383,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_CREATE_OR_UPDATE_GITHUB_PAGES_SITE outputs source.branch which is a valid branch name string."
+  }
+ },
+ "290e61cbf41d971f911fe4482da597295aecfb71": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "The producer lists organization runners but the consumer needs a repository runner_id, and organization runners have different scopes than repository runners."
   }
  },
  "29239d8bfb21b3f2013b2906541313cb5302e40f": {
@@ -2079,12 +2439,28 @@
    "reason": "The PRODUCER GITHUB_LIST_ORGANIZATIONS outputs 'organizations[].login' which is a string and a valid organization name for the CONSUMER's 'org' input, and the PRODUCER does not require 'org' as an input."
   }
  },
+ "2a4e1b445e324db466e3070efb94df1b8882d53b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' which is a repository name, matching the 'repo' input requirement, and can be called without already knowing the repo name."
+  }
+ },
  "2a5c9719cc9e58ec068856e43e9945a3625a481a": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output `number` is an integer and matches the CONSUMER's `issue_number` input type, and the PRODUCER can be called without knowing the issue_number."
+  }
+ },
+ "2a99b4a2da60862903b79dc6af16c931e410f1fc": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' (string), which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS."
   }
  },
  "2aacbc27ea959378d355763f9a953bf73609163a": {
@@ -2119,6 +2495,22 @@
    "reason": "GITHUB_SEARCH_USERS outputs items[].login which is a GitHub username that can be passed as the username input to GITHUB_GET_CONTEXTUAL_INFORMATION_FOR_A_USER."
   }
  },
+ "2b0c1d278d5955babc120bf0f37d949417205f69": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_USER outputs 'login' (string), which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS."
+  }
+ },
+ "2b5a56862ee5b662cac9806727952698fc94aca3": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER outputs projects[].id as string but CONSUMER requires project_id as integer; type mismatch for classic project identifier."
+  }
+ },
  "2bb51fcfbe7c75766d27f135d7a8e98ee806cfd5": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -2135,12 +2527,28 @@
    "reason": "GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES outputs branch_policies[].id which matches the branch_policy_id integer needed by the consumer, and can be called with only owner, repo, and environment_name."
   }
  },
+ "2bd0d50be439c5d935e0160a5b7fb9791ea8c117": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is a username/login that can be used as the owner string for CONSUMER."
+  }
+ },
  "2c0493e5e8922f494ee654cf5104b6cbe197261c": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
   "result": {
    "producers": [],
    "user_provided": true
+  }
+ },
+ "2c18c18219ae6006fde4cda799c5c8d07a6ecf45": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_BRANCHES outputs branches[].name which is a valid branch name string and can be called without knowing the branch name."
   }
  },
  "2c1f8f37b7c4cef37cc4f5716ad9ae8f560811f4": {
@@ -2169,6 +2577,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].owner.login which is a username/organization name string, matching the owner input requirement of CONSUMER."
+  }
+ },
+ "2cfcd10c3bbad479329fa0b25cd4d28ff2a33e55": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name which is the repository name string needed for the repo input, and only requires a search query."
   }
  },
  "2d1f7321e5b773bb23a02c1c4070d18b666f93a9": {
@@ -2235,6 +2651,14 @@
    "reason": "GITHUB_GET_A_REPOSITORY outputs owner.login (string) which is a valid owner identifier, and can be called with just owner and repo inputs without needing the owner value beforehand."
   }
  },
+ "2e7b2823dabbbc2a8560217a680d935f3663b774": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, satisfying the 'repo' input requirement for GITHUB_CREATE_AN_ISSUE_COMMENT."
+  }
+ },
  "2e8658d02d71679adb324c4ddf8d0c5b1e179c34": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -2287,6 +2711,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a valid repository name for the 'repo' input, and requires no inputs."
   }
  },
+ "2fce2d0c04cfca767b64d99b9ed1ae877b688580": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+  }
+ },
  "2fd5c0a18d036b5524353e895b89374cfafa66f9": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -2333,6 +2765,14 @@
    "reason": "The PRODUCER's output contains 'teams[].slug', which is a string and directly corresponds to the 'team_slug' input required by the CONSUMER."
   }
  },
+ "30da47007f6d12c4e6cd0a3a5b2d2b0b9316068d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is the repository name matching the required 'repo' (string) input."
+  }
+ },
  "3140746d4aa04132b89153b5ac32f23b0cb31308": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -2355,6 +2795,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is an organization login that can be used as the owner input."
+  }
+ },
+ "31bca163843f9c023e30ee987f4f4bbd34182603": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with just a username."
   }
  },
  "31d7ba50cf37fa9f37a148970840c045ba56ad83": {
@@ -2403,6 +2851,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output `packages[].name` is a string and matches the CONSUMER's `package_name` input type, and the PRODUCER can be called without knowing the package name."
+  }
+ },
+ "325f89a971a1dda13db946215600f9c9e2a9bd8e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "The producer outputs assignments[].id which matches the assignment_id integer needed by the consumer, and can be called with only classroom_id."
   }
  },
  "32d92044228c30370bdda91ded6307ecdb80d4fa": {
@@ -2454,6 +2910,30 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].name which is a repository name, matching the repo input requirement."
+  }
+ },
+ "339e431a1655f1b5d01f587fc9899f2996bffe96": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs secrets[].name for Dependabot secrets which matches the 'secret_name' input needed by CONSUMER, and can be called with only org."
+  }
+ },
+ "33c6193c3f9d8dded17e2b1eb0b585392959ea65": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is the repository name string needed for the repo input, and requires no inputs."
+  }
+ },
+ "33d4b0e24d34925be1aa3e4b9f46ddda85716f40": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "The producer outputs repositories[].owner.login which is a valid owner identifier (login/username) that the consumer accepts."
   }
  },
  "33da90497e027d62d0275e6723f4e1d3faa34fdd": {
@@ -2534,6 +3014,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' which is a repository name string, matching the 'repo' input requirement, and can be called without prerequisites."
   }
  },
+ "358ed255743e317c326c02a2697be90b79b41de1": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, and can be called without knowing the repo value."
+  }
+ },
  "35923b5a36956b2e60dbf162f79818ceab3aec55": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -2572,6 +3060,14 @@
   "result": {
    "verdict": "no",
    "reason": "PRODUCER outputs issue data with no project number field, while CONSUMER needs a project_number (integer)."
+  }
+ },
+ "3738eebdf2eed43f393c56adbe91d19c80effef7": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is the repository name string needed for the repo input, though it requires username."
   }
  },
  "373bff5914283c8b8c6b668222cddf329bcb1f27": {
@@ -2655,6 +3151,14 @@
    "reason": "The PRODUCER output `teams[].slug` is a string and matches the CONSUMER's `team_slug` input type, and the PRODUCER can be called without already knowing that value."
   }
  },
+ "38fc6055f86b1e2b2c29ab659f39e2cbe01207ae": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_AN_ORGANIZATION requires 'org' as input, so you must already know the organization name to call it, creating a circular dependency."
+  }
+ },
  "393e8c3f3f6f4e5f1245b66ff2d3e63b6dfb80c1": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -2677,6 +3181,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs workflow_runs[].id as integer, which matches the run_id integer input required by CONSUMER."
+  }
+ },
+ "39da1fa98adccba3745bae01d81a6c10c3bfcc49": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing the owner."
   }
  },
  "39dcd19da16d477bf604753032271cf1b78f3750": {
@@ -2727,12 +3239,28 @@
    "reason": "GITHUB_CREATE_A_TEAM outputs a 'slug' field (string) which matches the required 'team_slug' input type for GITHUB_UPDATE_A_TEAM, and the producer doesn't require team_slug as input."
   }
  },
+ "3b48f90f4638404f82548685da9e87f031481b67": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_RELEASE outputs assets[].id (integer) which matches the required 'asset_id' input for GITHUB_UPDATE_A_RELEASE_ASSET, and the producer can be called without already knowing the asset_id."
+  }
+ },
  "3b5d33f5a4fafddbc8396955f7d3449d2051e8e1": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].owner.login which is a username/organization name, matching the owner input requirement for CONSUMER."
+  }
+ },
+ "3b8138923bc81f0648993ec26ebd8f48e31a8a6c": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' (string) which can be passed as the 'owner' input (string) to GITHUB_CREATE_A_REPLY_FOR_A_REVIEW_COMMENT, and the producer does not require 'owner' as input."
   }
  },
  "3ba9f28de88f412832830d9e96ab8ba99a6ef46e": {
@@ -2791,6 +3319,14 @@
    "reason": "PRODUCER outputs project numbers (projects[].number), not view numbers; projects and views are different entities."
   }
  },
+ "3c5d3f0bfc3dd2f33e1a7c09fa466b5a04afe702": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs items[].login which is a username that can be passed to CONSUMER's username input."
+  }
+ },
  "3c65a6db3b03a3ce307983f29e8092d409f86d4d": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -2821,6 +3357,22 @@
    "reason": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT requires environment_name as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
+ "3cfece81cdbe3120f208fd80a60756e92cdbb1e3": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is a valid owner identifier, and can be called without knowing the owner value."
+  }
+ },
+ "3d2ee02b2547dcf5feab00357f1a0b1a0a2a8285": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name string needed for the repo input, and requires no inputs."
+  }
+ },
  "3d4789e532291a633f1af6749453132573a54f46": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -2835,6 +3387,14 @@
   "result": {
    "verdict": "no",
    "reason": "PRODUCER requires 'repo' as input, so it cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
+ "3da9f2841d012654b51f4832c28c809fcc1a35e7": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only username."
   }
  },
  "3daed0f5af81ebe24e7fcb1e068d5180bf34a3b1": {
@@ -2894,6 +3454,22 @@
    "user_provided": true
   }
  },
+ "3ebe8f19fac86464ae4ffeb27321471b2cf71325": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires 'repo' as input, so it cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
+ "3ebf476d936d75c972f9ed63154c290133f3aa68": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs items[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only the required 'q' parameter."
+  }
+ },
  "3f010421cb412bd574797428423cca794d2a40ab": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -2926,6 +3502,14 @@
    "reason": "The producer GITHUB_LIST_USERS outputs 'users[].node_id' as a string, but the consumer GITHUB_FOLLOW_USER_GRAPHQL requires 'userId' in a specific GraphQL Node ID format, which is not guaranteed by the producer's output, and 'users[].id' is an integer, not a string."
   }
  },
+ "3faaa1c9eb2f3d49a8be0659475935b82a9f8fc6": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires username as input, which is the same value CONSUMER needs, creating a circular dependency."
+  }
+ },
  "3fe6515543dd534c02be143ad3b6fba125b8e493": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -2942,6 +3526,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is a username/organization login that can be used as the owner input."
   }
  },
+ "3ff16e4ddd55a5b3b56264786befae30e57c4477": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_BRANCH requires 'branch' as input, so it cannot be called without already knowing the branch name."
+  }
+ },
  "3ffec27233e9b849db374e57d8ec99931c9b3c9c": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -2956,6 +3548,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The producer's output contains 'comments[].id' which is an integer, matching the consumer's 'comment_id' input type, and the producer can be called without knowing the comment_id."
+  }
+ },
+ "40778fa576184f167d82b68e5fa4fe33acdffab8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without needing the repo value beforehand."
   }
  },
  "409137e8c1cd814ae1656a16da842055a53a7627": {
@@ -3028,6 +3628,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_PACKAGES_FOR_A_USER outputs 'packages[].name' field (string) which matches the package_name needed by GITHUB_GET_A_PACKAGE_VERSION_FOR_A_USER, and the producer doesn't require package_name as input."
+  }
+ },
+ "422e11618f3c3f3fdfa151d812038a0ab6ee5af6": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, satisfying the 'repo' input requirement for GITHUB_REMOVE_A_LABEL_FROM_AN_ISSUE."
   }
  },
  "424f7c02458c6d16ed735318a90b75d756d742f4": {
@@ -3116,6 +3724,14 @@
    "reason": "PRODUCER outputs id (integer) which matches the release_id integer input needed by CONSUMER, and PRODUCER can be called without knowing the release_id."
   }
  },
+ "43ff298b9744cef4a612ff14cd3a8457ce18d2b8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as a required input, so it cannot be called without already knowing the value it would provide."
+  }
+ },
  "4406e612a85084f45e61c987a1a1a23da79806f0": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -3176,6 +3792,14 @@
     "GITHUB_LIST_RELEASES"
    ],
    "user_provided": false
+  }
+ },
+ "454cfc96ee73ce6d7902814168d57e4ce674ab46": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires owner as input, which is the same value CONSUMER needs, creating a circular dependency."
   }
  },
  "4563f85237e34a705757285c2636c0b8f3306d40": {
@@ -3266,6 +3890,14 @@
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs 'organizations[].login' (string) which is a valid organization name for the 'org' input, and listing organizations requires no inputs."
   }
  },
+ "46ab44e14de47287e51044a75d08fcb482db2772": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires 'secret_name' as input to retrieve secret metadata, so it cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
  "46b6ab8bce691c2e92ac5f49944ddaf97fd6a553": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -3344,6 +3976,14 @@
    "reason": "PRODUCER creates a view for a user project but CONSUMER needs view_number for an org project; these are different project types."
   }
  },
+ "48817381a580d9511f7ccf948efacf8745961826": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and requires no inputs."
+  }
+ },
  "48de823d90a6395b3f9c91a707d5079d5252ad65": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -3354,6 +3994,22 @@
     "GITHUB_CREATE_DRAFT_ITEM_FOR_USER_PROJECT"
    ],
    "user_provided": false
+  }
+ },
+ "48fb54babac097f0e6197cfcf970b26f0a7ca475": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REFERENCE requires 'repo' as input to be called, so it cannot provide the repo value without already knowing it."
+  }
+ },
+ "4929ad3316705a4b6bc481822c41ee0904cb9994": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_MEMBERS outputs members[].login which is a GitHub username (handle) matching the required string type for the username input, and the producer only needs the org parameter."
   }
  },
  "492dadae9a9336793963deefcd3ca73a26f6d880": {
@@ -3392,6 +4048,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name (string) which is a valid repository name for the repo input, and can be called without any required inputs."
+  }
+ },
+ "4966cc098305737f5c83e8eea5eed8c87cb97e64": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name (repository name) which matches the repo input requirement, and requires no inputs to call."
   }
  },
  "496ed8d8c4fc48cf24908b7ada81c14a4af8cf17": {
@@ -3442,6 +4106,14 @@
    "reason": "PRODUCER outputs repositories[].owner.login which is a username/organization name, matching the owner input requirement."
   }
  },
+ "49d0454f089048ca181f91787998cd209314c51e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and requires no inputs."
+  }
+ },
  "4a1d195a71f9e071cb733e52cf1eeadbb88a259d": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -3488,6 +4160,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].name (string) which matches CONSUMER's repo requirement, and PRODUCER requires no inputs."
+  }
+ },
+ "4a7d8197843ff9b3b5ca14a56d72ba283776b4e4": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "4a9f199ec749c0c5856cb4322df430a2472a43fe": {
@@ -3630,6 +4310,14 @@
    "reason": "PRODUCER outputs login field which is a string login identifier suitable for the owner parameter."
   }
  },
+ "4d8f8d60c6bd825310f8581336b1375bb3a05b37": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER requires no inputs to be called."
+  }
+ },
  "4da1b577e4f01b65657ca915c71eeef13cc83c18": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -3660,6 +4348,14 @@
   "result": {
    "verdict": "no",
    "reason": "GITHUB_GET_A_PROJECT returns a Projects V2 identifier while GITHUB_CHECK_TEAM_PERMISSIONS_FOR_A_PROJECT requires a classic project identifier, which are different project systems."
+  }
+ },
+ "4e4ca99a02b2f096f4629605d5ab189e372a9ad0": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' (string) which is the account owner name needed by GITHUB_GET_A_BRANCH, though it requires owner/repo inputs already."
   }
  },
  "4e4fbe59ed903166bc91c064d2255235e00f66e2": {
@@ -3694,6 +4390,14 @@
    "reason": "PRODUCER searches for users and outputs user logins, not organization names, which are different entity types."
   }
  },
+ "4ea7d21c9aa108f6de62eade632d3996eb7c75fb": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER requires no inputs to be called."
+  }
+ },
  "4ed1d24abceec75d3821f64af30e88e200ad1831": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -3724,6 +4428,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is a valid repository name for the 'repo' input, and requires no inputs."
+  }
+ },
+ "4f9e5f3a1b15369eb9eabfdbb36c014d8467f330": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs organizations[].login which is the organization name needed for org, and only requires username (not org)."
   }
  },
  "4fa59160651f4610e9446c7ee601b1bc515d0f66": {
@@ -3838,12 +4550,28 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].owner.login' which provides the account owner login string needed for the 'owner' parameter."
   }
  },
+ "519f900f4cb2dbbf7144a9fb3417bfd305d1a196": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_LATEST_PAGES_BUILD does not output a build_id field in its schema."
+  }
+ },
  "51ade2dd6254243bacb678b572332ef66d06ce5b": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "The 'slug' field from GITHUB_CREATE_A_TEAM output is a string representing the team slug, which is a valid input for 'team_slug' in GITHUB_CREATE_REACTION_FOR_A_TEAM_DISCUSSION_COMMENT. GITHUB_CREATE_A_TEAM requires org and name, which are not provided by its own output."
+  }
+ },
+ "51b57cd75cc31a0e60e5b17c540605cc80ca8c53": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "The producer requires assignment_id as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "51c2aec8484b781382cb3071ba61b31e381d29e5": {
@@ -3862,6 +4590,14 @@
    "reason": "GITHUB_SEARCH_REPOSITORIES outputs 'items[].name' which is a repository name string, matching the 'repo' input requirement."
   }
  },
+ "51e3e260992ac144474933c5d1536613db7f518f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs `issues[].number` (integer) which matches CONSUMER's `issue_number` requirement, and PRODUCER can be called with only owner and repo."
+  }
+ },
  "524654a8aacbaad48c81e299208605fca7b4bf16": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -3876,6 +4612,22 @@
   "result": {
    "verdict": "no",
    "reason": "The producer outputs a GitHub App 'id' (integer), but the consumer expects a 'thread_id' (integer), which are different kinds of entities."
+  }
+ },
+ "526c6826a31a65a07aee854a9bf73c862b64e230": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is an organization identifier string, matching the org input requirement, and can be called without knowing the org value."
+  }
+ },
+ "53a06c2620b1d40ff7f9011c76d010e379208a30": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_ADD_ITEM_TO_USER_PROJECT outputs 'id' (number) which matches the required 'item_id' (integer) input for GITHUB_GET_ORGANIZATION_PROJECT_ITEM."
   }
  },
  "53d2b61787409114ec43db4fe39cfbaec56ae109": {
@@ -4018,6 +4770,14 @@
    "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input but the consumer also needs 'repo', creating a circular dependency."
   }
  },
+ "569b2ab50d0f1e5a26a384b8aca9e5be41a7d115": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a string repository name, matching the required string 'repo' input for CONSUMER, and PRODUCER requires no inputs."
+  }
+ },
  "56a7a835aa81edc78d1aa604d7187946b3b0cc7f": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -4050,6 +4810,14 @@
    "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' field (string) which is the owner username/login needed by GITHUB_GET_DEPLOY_KEY, and the producer requires owner/repo inputs that don't depend on the owner value being produced."
   }
  },
+ "5745ce718d584a150f633365008097623ffe82e3": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].owner.login' (string), which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS."
+  }
+ },
  "575369cf3e1703db9c5e6a36c16db24286de0246": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -4072,6 +4840,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER GITHUB_LIST_PUBLIC_GISTS outputs 'gists[].id' which is a string, matching the 'gist_id' input type of the CONSUMER, and the PRODUCER has no required inputs."
+  }
+ },
+ "57e6b111057939527bb30c5812911ad526f62228": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "5806ef3df0b63f4ca10781960b8401dcec19f2e2": {
@@ -4112,6 +4888,14 @@
   "result": {
    "verdict": "no",
    "reason": "GITHUB_DOWNLOAD_WORKFLOW_RUN_LOGS outputs logs_archive metadata (name, s3url, mimetype) but does not output a secret_name needed by the consumer."
+  }
+ },
+ "586be144c10b66bb1271b108deb41dde4e7a2e71": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_AN_ORGANIZATION requires 'org' as input, so you must already know the organization name before calling it."
   }
  },
  "5895adb22ca33bbd01d076a948d16e1909464cc0": {
@@ -4202,6 +4986,22 @@
    "reason": "PRODUCER outputs login field which is the authenticated user's username, valid for the owner input."
   }
  },
+ "5966649213610c822e870b88cf86b79ea5550a39": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only username."
+  }
+ },
+ "598058d3f813ecce154d3f2b5f2e61deebe4757f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_CREATE_A_PULL_REQUEST outputs a 'number' field (integer) that matches the required 'pull_number' input type, and can be called without already knowing the pull request number."
+  }
+ },
  "5999087ae08baea58f24bde343bd1d118242cab7": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -4216,6 +5016,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_CREATE_A_DEPLOYMENT outputs 'id' (integer) which matches the 'deployment_id' (integer) input needed by GITHUB_GET_DEPLOYMENT_STATUS, and can be called without knowing the deployment_id."
+  }
+ },
+ "59f74b9b2b9253b8021833067bbf6832c528d92e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without already knowing the repo value."
   }
  },
  "5a3adf95d159d17f1159ddaf9085ef25057def6f": {
@@ -4282,6 +5090,14 @@
    "reason": "PRODUCER outputs `notifications[].id` as a string, but CONSUMER requires `thread_id` as an integer, so the types do not match."
   }
  },
+ "5b388541454926e430155f5d61ce463128bc1ffd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which matches the repo name needed by CONSUMER, and can be called with only username."
+  }
+ },
  "5b3a937d4dbb89abb186cb71ea851ca08f2f6520": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -4312,6 +5128,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER outputs 'members[].login' which is a string, matching the 'username' input type for the CONSUMER, and the PRODUCER can be called without knowing the username."
+  }
+ },
+ "5bddc3e0510e7c0adfbac377df100ea213cc7dad": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ARTIFACTS_FOR_A_REPOSITORY outputs artifacts[].id (integer) which matches the artifact_id input requirement, and can be called without already knowing the artifact_id."
   }
  },
  "5bff000992b5a0e06c2957b71cdcae53e80e8c7b": {
@@ -4578,6 +5402,14 @@
    "reason": "PRODUCER outputs organizations[].login which is an organization name matching the org input requirement, and can be called without inputs."
   }
  },
+ "6149cbabb013bfbeacd5647e02c5bd87501de3d7": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is the organization name/login, matching the required string 'org' input for CONSUMER, and PRODUCER requires no inputs."
+  }
+ },
  "615f7d4ca18c1bb2586a51ab202441e787ef754f": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -4592,6 +5424,22 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output field 'repositories[].owner.login' provides a string that is a valid GitHub username for the CONSUMER's 'owner' input, and the PRODUCER can be called without prior knowledge of the owner."
+  }
+ },
+ "61bd0b9ea4702fd7a08d89537a97c053fb1ac6d5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs id (integer) which matches CONSUMER's project_id requirement (integer), and PRODUCER only needs project_number."
+  }
+ },
+ "622724a70308ef0e3ac3d2db89edae54dbb2c0c6": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name which is a repository name string, matching the required 'repo' input type."
   }
  },
  "622fe8cf8933eca6d0744481707bd7fa713943b7": {
@@ -4744,6 +5592,14 @@
    "reason": "PRODUCER outputs repositories[].owner.login (a string login) which is a valid owner identifier, and PRODUCER requires no inputs."
   }
  },
+ "656b88fae8cce31f999830d187cdc39e89f5af40": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs login field which is the authenticated user's username that can be used as the owner string for CONSUMER."
+  }
+ },
  "656f59b9d626556e898232b6d70e79f5474ae93a": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -4779,6 +5635,14 @@
    "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER outputs organizations[].login which is a valid organization login that can be passed as the owner parameter."
   }
  },
+ "663f86dc395bff5c854bb913bf8480745f03a8ee": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name, satisfying the 'repo' input requirement."
+  }
+ },
  "664a4bd1dbddbc0520b67fb0285aa5515b8cf44b": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -4811,6 +5675,14 @@
    "reason": "The PRODUCER GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' (string) which is a valid type for CONSUMER's 'owner' (string), and the PRODUCER does not require 'owner' as an input."
   }
  },
+ "66a8a083a0e3041a077f664db1424475a00dc644": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER only requires username to be called."
+  }
+ },
  "66b47d5d6f6b5d9a42ec4e4a4e00f31493d51882": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -4838,6 +5710,22 @@
   "result": {
    "verdict": "no",
    "reason": "PRODUCER outputs repositories[].owner.login (the owner of each repository), not the owner field itself that CONSUMER needs."
+  }
+ },
+ "67a2a0008f0876aa9386fd3470d53f73b8ee00aa": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with owner and repo already known."
+  }
+ },
+ "67b6712a4087ac88f4a7c2d4989919e04a8d1f9b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs id (integer) which matches CONSUMER's project_id requirement (integer), and PRODUCER only needs org and name."
   }
  },
  "67c409eb434156cfced32003addf92dbbdfdfb5b": {
@@ -4880,6 +5768,14 @@
    "reason": "PRODUCER requires 'repo' as input to retrieve repository details, so it cannot provide the 'repo' value without already knowing it."
   }
  },
+ "67f357fe42bf4174ba6e6ce35380f652d083891a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires repo as input, which is the same value CONSUMER needs, creating a circular dependency."
+  }
+ },
  "6815893ee8a685060e34f1f2442da285c276a6e6": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -4894,6 +5790,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER GITHUB_CREATE_A_TEAM outputs 'slug' which is a string and a valid team slug for the CONSUMER's 'team_slug' input, and the PRODUCER does not require 'team_slug' as an input."
+  }
+ },
+ "6848b3bcd246b7c576fa92f45936ea0e7f48e49d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and requires no inputs."
   }
  },
  "6866b414e0136356ae812129e673c3f19cdc19be": {
@@ -4912,12 +5816,36 @@
    "reason": "The PRODUCER outputs issues, each with a 'user.node_id' field (string) which is a valid input for the CONSUMER's 'userId' (string), and the PRODUCER can be called without knowing this value."
   }
  },
+ "69bb05b0e375e1c8e017715014a197a08b5d5b91": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name (repository name) which matches the repo input requirement, and requires no inputs to call."
+  }
+ },
  "6a6e6315160222edf148ba58cd8f1f253d8809ae": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "no",
    "reason": "The producer's output contains `metadata.docker.tag[]` and `metadata.container.tags[]` which are arrays of strings, but the consumer expects a single string for 'tag'."
+  }
+ },
+ "6ab05cda97cb1a6a6be506878a55f64c9862a72d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs artifacts[].id (integer) which matches CONSUMER's artifact_id requirement, and PRODUCER can be called with only owner, repo, and run_id."
+  }
+ },
+ "6ac5de7b227ffd58330c7de570abf383a6e0c256": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type, and can be called without already knowing the repo name."
   }
  },
  "6acd8a9c469b7b5c72d714054b3962333f6568fa": {
@@ -5009,6 +5937,14 @@
    "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name (the repository name) which can be passed as the 'repo' input, and can be called with only the required 'q' parameter."
   }
  },
+ "6bf4cdee12a550a890eda722f6557f2b93adfd8d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, and can be called without knowing the repo value."
+  }
+ },
  "6c4aeac01e74183c3ff1d3a7608ebf66ab0519c9": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -5023,6 +5959,22 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' which is the repository name needed for 'repo' input."
+  }
+ },
+ "6d3012b3cddf7a0883b58513c37db9423fe4af59": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs 'organizations[].login' which is the organization login name and can serve as the 'owner' input for repositories owned by that organization."
+  }
+ },
+ "6d385b7c961834a4a7a40b4fed0668f1e58ff906": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is the organization name needed for the org parameter, and requires no inputs."
   }
  },
  "6d53adcb9c0b60fa8de9ca29c3cf2aa781b5b190": {
@@ -5121,6 +6073,22 @@
    "user_provided": true
   }
  },
+ "6f4b30edc1ce2e1fd97a6909850b264c1fd40c4a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "The producer requires comment_id as input, so it cannot be called without already knowing the value needed by the consumer."
+  }
+ },
+ "6f8e3259a0c19b20e0d6e3d98c9fe94ffc724bdc": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is a repository name matching CONSUMER's repo requirement, and PRODUCER requires no inputs."
+  }
+ },
  "6fa42c6dab379e83ba1c742df9efb8de14c938a0": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -5167,6 +6135,14 @@
    "user_provided": false
   }
  },
+ "70121183b2f0d4bfe2934cfaac157444799eb648": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is an organization identifier string, matching the org input requirement, and can be called without knowing the org value."
+  }
+ },
  "70903e3a00f7e048250a8f3bf68268f7279fb3a9": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -5189,6 +6165,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is the organization name string needed for the org input of GITHUB_GET_ORG_OIDC_SUBJECT_CLAIM_TEMPLATE, and requires no inputs."
+  }
+ },
+ "709236995f82f0d22ea727da6b86bd8d03c4448a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORG_PROJECT_VIEW_ITEMS outputs 'items[].id' (number) which matches the required 'item_id' (integer) input for GITHUB_GET_ORGANIZATION_PROJECT_ITEM."
   }
  },
  "70aedf1ec0b8d7cbb4ae9d16493a49c2940d974f": {
@@ -5215,12 +6199,28 @@
    "reason": "The producer GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' which is a string, matching the 'repo' string input required by the consumer GITHUB_GET_A_WORKFLOW_RUN, and the producer has no required inputs."
   }
  },
+ "70c70d24043c04d673f36995395019c12f0eb413": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires 'org' as input but CONSUMER also needs 'org', so PRODUCER cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
  "70cf261cb1c2abebfd852d036d1fc305153a82a9": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_SEARCH_USERS outputs 'items[].login' (string) which is the username, valid for the 'username' input of GITHUB_LIST_USER_PROJECTS."
+  }
+ },
+ "70d1a9843f7962335c1ee5aa801aa1d7ebc4cc7e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type."
   }
  },
  "70e3f9e8ca462c0394f61f120d5e58001dcf4e86": {
@@ -5261,6 +6261,22 @@
    "user_provided": true
   }
  },
+ "71cd44d89767c06b99ffdfa279f0ec695a641ba4": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_ISSUES_AND_PULL_REQUESTS outputs 'items[].number' (integer) which can serve as pull_number, and can be called without knowing specific pull request numbers."
+  }
+ },
+ "71e526fc414c6329c610967246ec84a692fd6d33": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is a username/login that can serve as the owner parameter for CONSUMER."
+  }
+ },
  "7217914e140a1a81f291aab8805bd1a071f9f359": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -5283,6 +6299,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid account owner identifier for the CONSUMER's owner input, and PRODUCER requires no inputs."
+  }
+ },
+ "727fe962492617d4e4758502e93cf5cb3b492f8e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].owner.login which is a valid owner string and can be called with just username."
   }
  },
  "729d65548bb4bd8c3c6efd0ba7ee66e0762d8500": {
@@ -5315,6 +6339,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_CREATE_OR_UPDATE_GITHUB_PAGES_SITE outputs source.branch (string) which provides a valid branch name, and can be called without knowing the branch."
+  }
+ },
+ "72f9fc2f704d4a9d9183c2877a111dbe37298cfc": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is an organization name string matching the 'org' input requirement, and can be called without already knowing the org value."
   }
  },
  "730879bc925c820a88c1ab0afab4037e21ba449d": {
@@ -5357,6 +6389,14 @@
    "reason": "The 'name' field from GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER output is a string and represents the codespace name, which is a valid input for 'codespace_name' in GITHUB_LIST_MACHINE_TYPES_FOR_A_CODESPACE. GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER has no required inputs."
   }
  },
+ "73ff8543e37e6eb949fd15248c3d59a114708033": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is the repository name needed for CONSUMER's repo input, and can be called with only username."
+  }
+ },
  "74ae9bbfd166efd08f0411d34e492355196ccd45": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -5371,6 +6411,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) that can be used as the 'repo' input, and requires no inputs to call."
+  }
+ },
+ "751e5ad7ac16a4435bbe91604b8810d1efc83ffc": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs login (the authenticated user's login) which can be passed as the 'owner' input to CONSUMER, and PRODUCER requires no inputs."
   }
  },
  "7536c193293ae398065f8abef59a6d3de6652a23": {
@@ -5494,6 +6542,14 @@
    "reason": "The PRODUCER's output contains 'root[].number' which is an integer and matches the 'project_number' input type for the CONSUMER, and the PRODUCER can be called independently."
   }
  },
+ "775c172e0cc381ec661d1617310697d2fb15536d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' (a login string), but GITHUB_GET_A_BRANCH needs 'owner' as an account owner name, which is the login; however, the schema shows owner as a nested field under repositories, not a direct owner identifier that can be extracted as the account owner."
+  }
+ },
  "77754e8a4fd6da42288fe0d1bbc10c665df99882": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -5508,6 +6564,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs 'number' (integer) which is the pull request number, and CONSUMER needs 'pull_number' (integer) for the same entity."
+  }
+ },
+ "778cccd3dfa1e139d6bfc370f7389ef1aad10a3d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is the repository name needed for CONSUMER's repo input, and requires no inputs."
   }
  },
  "779dee03b8ee34e427fe6057b4d8d2bb4743ad1c": {
@@ -5540,6 +6604,22 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output `reactions[].id` is an integer and matches the CONSUMER's `reaction_id` input type, and the PRODUCER can be called without knowing the reaction_id."
+  }
+ },
+ "77f4af9de153ca1d52210bc3f79a0cc69ae865df": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a valid repository name for the 'repo' input."
+  }
+ },
+ "77ff336627236ad87502951001121e5424ec9239": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_CREATE_AN_ORGANIZATION_WEBHOOK outputs id (integer) which matches the required 'hook_id' input for GITHUB_GET_AN_ORGANIZATION_WEBHOOK, and the producer can be called without already knowing the hook_id."
   }
  },
  "7837f2efd5b92727d8b0978143d6580bede2476a": {
@@ -5606,6 +6686,22 @@
    "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input to produce 'name' as output, creating a circular dependency."
   }
  },
+ "78f6c238b365d33a16ece960e45c2091223ef745": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs items[].name (string) which is the repository name needed for the 'repo' input, and can be called with only a search query."
+  }
+ },
+ "7924e11917dc2729a7583a255d2aef3fe8c35b92": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs 'items[].name' which is a repository name, matching the 'repo' input requirement, and can be called without already knowing the repo name."
+  }
+ },
  "793cb58f3f1acd219a4a5d8acae3e41acfe965cb": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -5620,6 +6716,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_FIND_PULL_REQUESTS outputs pull_requests[].number (integer) which matches the pull_number input requirement, and can be called without already knowing that value."
+  }
+ },
+ "79a56fbe69fa45e93ddb71ea04352d5117970c28": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_THE_AUTHENTICATED_USER outputs 'login' (string) which is the user's login name, matching the 'owner' input requirement for an account owner, and requires no inputs."
   }
  },
  "79e0b2c2afc7449296608cd802b15922145c23a1": {
@@ -5670,12 +6774,44 @@
    "user_provided": true
   }
  },
+ "7a77d0f9221802818578164e0848065f50ddc277": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_REQUEST_A_GITHUB_PAGES_BUILD only outputs 'url' and 'status', not a build_id."
+  }
+ },
  "7a7eb4c0c697603f8eb9fea49d576d447b417272": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "The 'issues[].number' field from GITHUB_LIST_REPOSITORY_ISSUES output is an integer representing an issue number, which is a valid input for 'issue_number' in GITHUB_UNLOCK_AN_ISSUE. GITHUB_LIST_REPOSITORY_ISSUES requires owner and repo, which are not provided by its own output."
+  }
+ },
+ "7a81eac788e9ad29cdf8670ef26b7d8cebd6d183": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires package_name as input, so it cannot provide package_name without already knowing it."
+  }
+ },
+ "7abdd11da26abf776d13aad2a4bd595a9941f152": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name matching the required 'repo' (string) input."
+  }
+ },
+ "7b20b9975f19f7a39d469585fb26ae7d99cdacdd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires repo as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "7b4084286e451052de7115b72eddeb0c672a8499": {
@@ -5700,6 +6836,22 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs secrets[].name (string) which matches CONSUMER's secret_name input requirement (string), and PRODUCER can be called without knowing the secret_name beforehand."
+  }
+ },
+ "7b739923dcd04224244b69250040fd9358a9b886": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs organizations[].login which is an organization identifier string, matching the org input requirement, and can be called without knowing the org value."
+  }
+ },
+ "7bae7e71f2d2c8f3144c05017e2c93b05f561236": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is an owner login string, matching the 'owner' input requirement of GITHUB_LIST_DEPLOYMENTS."
   }
  },
  "7baf24d22e3e073eb94af0aada1a7760546edfd2": {
@@ -5770,6 +6922,14 @@
     "GITHUB_GET_A_USER"
    ],
    "user_provided": false
+  }
+ },
+ "7ce7ec1bfb5122e76a68befda818e7fc6474e645": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_RELEASE_ASSETS outputs assets[].id (integer) which matches the required 'asset_id' input for GITHUB_UPDATE_A_RELEASE_ASSET, and the producer can be called without already knowing the asset_id."
   }
  },
  "7cfea5cbe5c6c4126aecb195057305c0d8b94060": {
@@ -5852,6 +7012,14 @@
    "reason": "GITHUB_SEARCH_REPOSITORIES outputs 'items[].name' (string) which is the repository name, valid for the 'repo' input of GITHUB_GET_WORKFLOW_RUN_USAGE."
   }
  },
+ "7e9ce7283b78400d5328d6ab7ac5b8fd537eae11": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name (string) which matches the repo input requirement, and can be called without already knowing the repo name."
+  }
+ },
  "7edb4eba4951a49f416d0d5f443814e96ab590be": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -5884,6 +7052,14 @@
    "reason": "PRODUCER outputs repositories[].name which is a string repository name, matching the required 'repo' input type and semantics, and PRODUCER requires no inputs."
   }
  },
+ "7ff53ab1ee6777501b516eaf8e045319d36a2b7f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and requires no inputs."
+  }
+ },
  "7ff9dbe34fa5bda3a646e1287bc67375b73517a0": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -5898,6 +7074,22 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs comments[].id (integer) which matches the comment_id (integer) needed by CONSUMER, and PRODUCER can be called with just owner and repo without needing the comment_id."
+  }
+ },
+ "8042a8acddc42e2c9292bea4ff07aea5e9045fbf": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs data.projects[].id (integer) which matches CONSUMER's project_id requirement (integer), and PRODUCER only needs owner and repo."
+  }
+ },
+ "808f2db7d09178e1a4c6a34c596758249752150e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is a repository name matching CONSUMER's repo requirement, and PRODUCER requires no inputs."
   }
  },
  "80db09922db9f40438c65f96cf63557bc4075193": {
@@ -5963,6 +7155,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output `repositories[].owner.login` is a string and matches the CONSUMER's `owner` input type, and the PRODUCER can be called without knowing the owner."
+  }
+ },
+ "8258b81cd74c3a69518e2da3f5c981ba1a5c503a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_AN_ORGANIZATION requires org as input, so you must already know the org value before calling it."
   }
  },
  "82bcfadfd17f3457de3ee16ef42247abb5ce7a80": {
@@ -6137,6 +7337,14 @@
    "reason": "PRODUCER outputs login which is the account owner login string needed for the 'owner' input, and can be called with only username."
   }
  },
+ "85d1b2b2c72d0f3e84b490819687293bdf8316d4": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs login (string) which is the username/handle needed by CONSUMER, and requires no inputs."
+  }
+ },
  "85e482d265ac3b46d6f1441a9dd3f9579e7dc017": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -6163,6 +7371,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs `issues[].number` (integer) which matches the `issue_number` input needed by CONSUMER, and PRODUCER can be called with only owner and repo."
+  }
+ },
+ "86000efeb82a38739daf564d59afc6eaaa13cd39": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name (string) which matches the repo input requirement, and can be called without already knowing the repo name."
   }
  },
  "86167832d6d18ea2a4e6069ea19dcbde009e0c33": {
@@ -6276,12 +7492,28 @@
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is the organization name string needed for the org parameter."
   }
  },
+ "87c393d6c23294008d20aef3ffafac87e4273409": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires repo as input, which is the same value CONSUMER needs, creating a circular dependency."
+  }
+ },
  "882560710ed61143b312be55714faaeee4665e2e": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_CREATE_A_TEAM outputs 'slug: string' which matches the required 'team_slug' input type, and can be called without knowing the team slug beforehand."
+  }
+ },
+ "887ecd8b0c48952256c53af8e215678612a23d66": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires `issue_number` as input, so it cannot be called without already knowing the value needed by CONSUMER."
   }
  },
  "889b4e689457c7fb39ad18f092e5ee0d912aea91": {
@@ -6324,6 +7556,14 @@
    "reason": "PRODUCER creates an issue and outputs an issue number, but CONSUMER needs a project number (issues and projects are different entities)."
   }
  },
+ "895e6afe7380c8034139ab011312308fd3010f45": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name (repository name) which matches the repo input requirement, and can be called with only the required username parameter."
+  }
+ },
  "8a1e4cc8a3ea4641304875ec197e18df42c7ad5a": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -6351,6 +7591,14 @@
     "GITHUB_LIST_PULL_REQUESTS_ASSOCIATED_WITH_A_COMMIT"
    ],
    "user_provided": false
+  }
+ },
+ "8a7a94f8410c4bed98514ad7dd9a1650bb74dee8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs 'organizations[].login' which is the organization login name and can serve as the 'owner' input for repositories owned by that organization."
   }
  },
  "8a7b8d6ba4d65be4678e7a118b39571e98ca71e7": {
@@ -6506,6 +7754,14 @@
    "reason": "PRODUCER outputs 'repositories[].name' which is a repository name string, matching the 'repo' input requirement of CONSUMER, and PRODUCER requires no inputs."
   }
  },
+ "8dc3e77e405309726641c69abc9b8b3eef4072e4": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires environment_name as input, so it cannot provide that value without already knowing it."
+  }
+ },
  "8e1175e11f5cfdcb00f1a04d9013fbb3a66402cd": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -6544,6 +7800,14 @@
   "result": {
    "verdict": "no",
    "reason": "The PRODUCER GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE does not output a 'workflow_id' or an equivalent identifier that can be used for the CONSUMER's 'workflow_id' input."
+  }
+ },
+ "8f19bf68240ab8e5a38623482c13d4449bffe30e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is a username/login that can be used as the owner string for CONSUMER."
   }
  },
  "8f1c1065f1f55a08654ef1711b30f6366ca6893f": {
@@ -6610,6 +7874,14 @@
    "reason": "PRODUCER outputs repositories[].name which is a string repository name, matching the required 'repo' input type and semantics, and PRODUCER requires no inputs."
   }
  },
+ "9180de961723564f56f48fb28594d88ff3eb361d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires owner as input, so it cannot provide owner without already knowing it."
+  }
+ },
  "919e70af789a003e0a63bae51714e2173a56eb68": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -6624,6 +7896,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER output `advisories[].ghsa_id` is a string and matches the CONSUMER's `ghsa_id` input type, and the PRODUCER can be called without knowing the GHSA ID."
+  }
+ },
+ "923c546091c864485a682ed1914aa258ae8f4b6d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER outputs organizations[].login which is a valid organization name for the 'org' input."
   }
  },
  "923f626a2bc5b1c66e9c2134e045373cfcf8556b": {
@@ -6656,6 +7936,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a valid repository name for the 'repo' input."
+  }
+ },
+ "9418bfcb85cbdc5923890033515d03c4faaedbd5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is the repository name needed for the 'repo' input, and can be called without already knowing the repo name."
   }
  },
  "9437aae08d6c8d506c2921e17fabce8eab608c99": {
@@ -6748,6 +8036,14 @@
    "reason": "The PRODUCER outputs a 'source.branch' field (string) which is a valid input for the CONSUMER's 'branch' (string), and the PRODUCER can be called without knowing this value."
   }
  },
+ "95e0cafea4725fa9a385c7578fb2afaf2293beba": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "The producer requires org as input, so it cannot be called without already knowing the value needed by the consumer."
+  }
+ },
  "95e4861f9c2ec44799ee3cc7111bd6ba0ddec123": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -6804,12 +8100,28 @@
    "reason": "PRODUCER outputs name (string) which is the repository name needed by CONSUMER, and PRODUCER can be called with just owner and repo without needing the invitation_id."
   }
  },
+ "9638e48118b276c64d2887057770995cabf25dda": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "The producer outputs organizations[].login which is the organization name/login needed for the org parameter, and requires no inputs."
+  }
+ },
  "964776eafaf13b1af95056f20094824852314943": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER GITHUB_LIST_ORGANIZATIONS outputs a list of organizations, each with a 'login' field (string) which is a valid input for the CONSUMER's 'login' (string), and the PRODUCER has no required inputs."
+  }
+ },
+ "9691f5cc116306e3a1725c2ab964307c6b2dd791": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_LIST_GITHUB_PAGES_BUILDS does not output a build_id field; the builds array lacks an id or build_id field."
   }
  },
  "96a241cc15bee712fead9f0cb08631ac5c6d64a8": {
@@ -6855,6 +8167,14 @@
   "result": {
    "verdict": "no",
    "reason": "GITHUB_GET_PULL_REQUESTS outputs 'pull_requests[].id' but the consumer needs 'pull_number' which is a different identifier type."
+  }
+ },
+ "976118f03e800ad8c243681030ea4e56489b4cc9": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_BRANCH outputs a 'name' field (string) that matches the branch name needed, and can be called with owner/repo/branch without requiring the branch name from elsewhere."
   }
  },
  "97c8d4108cd9cb93672ce8eaf85074f4ef97bfef": {
@@ -6959,6 +8279,14 @@
    "reason": "The PRODUCER output `variables[].name` is a string and matches the CONSUMER's `name` input type, and the PRODUCER has no required inputs that would prevent it from being called first."
   }
  },
+ "99bfa3eecc1f8a0c2e1cf8aea2830d0105e5a19b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and requires no inputs."
+  }
+ },
  "9aa41b3555b14f63361583ba5e72124b83a07d64": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -6989,6 +8317,22 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid account owner identifier for the CONSUMER's owner input, and PRODUCER can be called with just a username."
+  }
+ },
+ "9b2fd3ab3b9d73776b5b9a2a3e34e5f64c856a00": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires owner, repo, and pull_number as inputs, so it cannot be called without already knowing the repo value."
+  }
+ },
+ "9b46315b73632073fe6e93923a707dcb7f907bc5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs `items[].number` (integer) which matches CONSUMER's `issue_number` requirement, and PRODUCER can be called with only the search query."
   }
  },
  "9b4951d72439bb55c4141b56e26e9adfc90f3489": {
@@ -7079,6 +8423,14 @@
    "reason": "PRODUCER outputs release asset data with no workflow run identifiers, while CONSUMER needs a workflow run_id."
   }
  },
+ "9c8dae7aaf61667f46df290c0aeb3e020a43e8e7": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_BRANCHES outputs branches[].name which is a branch name string, matching the 'branch' input requirement of GITHUB_DELETE_ADMIN_BRANCH_PROTECTION."
+  }
+ },
  "9c9089241479ed6571860b51a56327dd032d24fb": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -7097,6 +8449,14 @@
     "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
    ],
    "user_provided": false
+  }
+ },
+ "9d758d6922106a06b15e5e2c9389595177e627c2": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string, matching the 'repo' input requirement of GITHUB_UPDATE_A_REPOSITORY_INVITATION."
   }
  },
  "9d935c491e713cacd770980e55cbe94bf2870988": {
@@ -7171,6 +8531,14 @@
    "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' field (string) which matches the 'repo' input requirement (repository name without .git extension), and can be called with just owner and repo without needing the repo value beforehand."
   }
  },
+ "9fc31ab154397eb5288c2aff4d3c094076fbdb42": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs projects[].id (integer) which matches CONSUMER's project_id requirement (integer), and PRODUCER only needs org and team_slug."
+  }
+ },
  "9fd071808d34e62794c6aebc9e901f510b016c5d": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -7187,12 +8555,36 @@
    "reason": "PRODUCER outputs sha (string) which is the commit SHA needed for commit_sha input, and can be called without knowing it."
   }
  },
+ "a010b0fe8ec41968b36b474a64d4cae338cc52d4": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, though it requires username input."
+  }
+ },
  "a04bc10501acb61c28a72fd2fad517a39605469c": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' field (string) which is the repository name, matching the 'repo' input requirement."
+  }
+ },
+ "a05e52e69e4c7aeddeb6b96e97daf0f8be0ba59d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' which is a repository name, matching the 'repo' input requirement, and can be called without already knowing the repo name."
+  }
+ },
+ "a06f5099dbde0c592db60f5991ec5db094772810": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_USER requires username as input, so it cannot be called without already knowing a username value."
   }
  },
  "a0a4606c2c3456313846bda1b66b9c239262205e": {
@@ -7323,12 +8715,28 @@
    "reason": "PRODUCER outputs items[].name (string) which matches the repo name format needed by CONSUMER, and can be called without knowing the repo name."
   }
  },
+ "a321bbdf2b5689fc1cfffc73b68ba37f95553212": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_PULL_REQUESTS outputs 'pull_requests[].number' (integer) which matches the required 'pull_number' input (integer) for GITHUB_DELETE_PENDING_REVIEW."
+  }
+ },
  "a341202613ce5e60427b5491bbedcbbd1e722152": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "no",
    "reason": "PRODUCER outputs project numbers (projects[].number), not pull request numbers, which are different entity types."
+  }
+ },
+ "a3444c3ae2132e525d30452456037bde7ab0341a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_FIND_PULL_REQUESTS outputs 'pull_requests[].number' (integer) which matches the required 'pull_number' input (integer) for GITHUB_DELETE_PENDING_REVIEW."
   }
  },
  "a35b51e7c7ff54130d985713cfb34cdeb391eff8": {
@@ -7619,6 +9027,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is the owner username/organization name needed for the owner parameter."
   }
  },
+ "a8fa2834f226f7bdd071d0c4d58f75f183f151fc": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REVIEW_COMMENTS_IN_A_REPOSITORY outputs comments[].id (integer) which matches the required comment_id input type, and the producer can be called without knowing the comment_id."
+  }
+ },
  "a90cdf94cc1c6902d13eea3aa06c05e4f64eab75": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -7833,6 +9249,14 @@
    "reason": "The PRODUCER output `id` is a review comment ID, not a webhook ID, which is required by the CONSUMER's 'hook_id' input."
   }
  },
+ "ad48dac8616334d8263fa92739eb9b9a585a709d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string), which is the repository name needed for the 'repo' input."
+  }
+ },
  "ad619cbdb0340c7064bccfb1f5cf98533b6c38e8": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -7841,12 +9265,28 @@
    "reason": "GITHUB_CREATE_A_COMMIT outputs 'sha' (string) which is a valid 'commit_sha' (string) for GITHUB_CREATE_A_COMMIT_COMMENT, and GITHUB_CREATE_A_COMMIT has no required inputs that would prevent its initial call."
   }
  },
+ "ad76d098504de43e6a6863298d7202e67fd87ed1": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires owner as input, so it cannot be called without already knowing the owner value."
+  }
+ },
  "adae94d1b3c10791e31134da867dd217048708be": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].name which is the repository name needed for the repo input, and can be called with just an org."
+  }
+ },
+ "adce28597554de1c7118e66b2839205b0a4054b5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires repo as input, so you must already know the repo value before calling it."
   }
  },
  "add01bd949865561ebce24f5cf850740872ed578": {
@@ -7873,12 +9313,28 @@
    "reason": "GITHUB_GET_AN_ORGANIZATION requires 'org' as input, so it cannot be called without already knowing the value needed by GITHUB_REMOVE_PUBLIC_ORG_MEMBERSHIP."
   }
  },
+ "ae8dd5bde7400f18fa58d5b229fda360d4652bb4": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name (the repository name) which matches the required string input 'repo' for GITHUB_DELETE_ENVIRONMENT, and the producer can be called with only the required 'q' parameter."
+  }
+ },
  "aebc775678167fb334e85f4e161818bd38b65dd4": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' field (string) which matches the repo name requirement, and can be called with just owner/repo without needing the star status."
+  }
+ },
+ "aeed2ed08a8981bd69f6b332c220d7be47b508cd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs `issues[].number` (integer) which matches CONSUMER's `issue_number` requirement, and PRODUCER requires no inputs to call."
   }
  },
  "af9591d08f6dbbaac63325d6632ff9dc0ff70abf": {
@@ -7911,6 +9367,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs webhooks[].id (integer) which matches CONSUMER's hook_id requirement (integer), and PRODUCER only needs org to be called."
+  }
+ },
+ "b0361251363f2b3c310c9c3679e79b23d484370f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' (string) which is the repository name, satisfying the 'repo' input requirement."
   }
  },
  "b03d8d891b570be37dbfad88ec1f3a39d1bf181c": {
@@ -8007,6 +9471,30 @@
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is a username string suitable for the owner input."
   }
  },
+ "b24cf77e26c9d9cb1075976b81f750deb2b5fde1": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is a username/login that can serve as the owner parameter for CONSUMER."
+  }
+ },
+ "b255b06d5032a59d9aefd9030d03832156b97b3d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type."
+  }
+ },
+ "b2a543525f85d1444ffcdc30eedded12dfdfd520": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, and requires no inputs."
+  }
+ },
  "b344a8eb125b9dc4027530568db4ee15cc67249a": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -8080,6 +9568,14 @@
    "reason": "The PRODUCER output `tags[].name` is a string, which matches the CONSUMER's `tag` input type, and the PRODUCER can be called independently."
   }
  },
+ "b40bcb78e365368c9676f91ce2cc29a3fdfa8e56": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs blocked_users[].login (string) which is the username/handle needed by CONSUMER, and can be called with only org."
+  }
+ },
  "b4260d6133f6c31732c855910f3d1dd93643ce08": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -8142,6 +9638,14 @@
    "reason": "The PRODUCER outputs 'id' which is an integer and matches the 'deployment_id' input type of the CONSUMER, and PRODUCER can be called without knowing the deployment_id."
   }
  },
+ "b497fb28ebdcff32b0ff0663f92d53b3cf3a76a8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_CREATE_DRAFT_ITEM_FOR_USER_PROJECT outputs 'id' (number) which matches the required 'item_id' (integer) input for GITHUB_GET_ORGANIZATION_PROJECT_ITEM."
+  }
+ },
  "b4bb49efbfedabd637f2b128e84f875ff34397d1": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -8190,6 +9694,14 @@
    "reason": "PRODUCER outputs 'repositories[].name' which is the repository name that can be passed as the 'repo' string input to CONSUMER."
   }
  },
+ "b525f958e33c0dcd5ee6b3ecbed10342da0d7cc8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs 'login' field which is the user's login name and can serve as the 'owner' input for repositories they own."
+  }
+ },
  "b543f6cfa2d21e12f5eff4b725075115869cced1": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -8198,12 +9710,28 @@
    "reason": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT outputs branches[].name (string) which matches the branch input requirement, and can be called with owner, repo, and commit_sha."
   }
  },
+ "b5525694202108a6212651d59c8f2ae04a004462": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name, satisfying the 'repo' input requirement."
+  }
+ },
  "b59674cbee0d0581d7cce7ebfd26b89907e3a4fe": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_GET_THE_AUTHENTICATED_USER outputs 'login' (string) which is the username, valid for the 'username' input of GITHUB_LIST_USER_PROJECTS."
+  }
+ },
+ "b5a8ad4054809b37936fc1846ab071840a2be53f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which matches the repo name needed by CONSUMER, and can be called with only org."
   }
  },
  "b5b34206aefb9f247cf8aa2f3b9ddea39177d25d": {
@@ -8258,6 +9786,22 @@
   "result": {
    "verdict": "yes",
    "reason": "The GITHUB_CREATE_A_TEAM producer outputs a 'slug' field which is a string, matching the 'team_slug' string input required by GITHUB_UPDATE_A_DISCUSSION_COMMENT, and the producer can be called with only 'org' and 'name'."
+  }
+ },
+ "b6e5a08646c3dbfde7429f722690f42c400d67a5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].owner.login which is a valid owner string and can be called with just the required q parameter."
+  }
+ },
+ "b71644d3d7ae5192666cee2c996e24a946489e71": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login (the account owner login) which can be passed as the 'owner' input to CONSUMER, and PRODUCER requires no inputs."
   }
  },
  "b75e17c4db2fd34a599723a74507a1c845a80d0d": {
@@ -8324,6 +9868,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].id (integer) which matches the repository_id input requirement, and can be called without knowing the repository_id."
   }
  },
+ "b8035adc173843737bcda74442842ede59fb7b1e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name (repository name) which matches the repo input requirement, and can be called with only the required 'q' parameter."
+  }
+ },
  "b816782da14078935344e808e17454bcdcd31af3": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -8372,12 +9924,44 @@
    "reason": "The 'nodes[].id' field from GITHUB_LIST_SPONSORABLES output is a string representing a global node ID, which is a valid input for the 'sponsorable_id' parameter of GITHUB_CREATE_SPONSORS_TIER, and GITHUB_LIST_SPONSORABLES has no required inputs."
   }
  },
+ "b8804a0fd84decf02af8caf758a012a1e853d9c0": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the repository name."
+  }
+ },
+ "b8ce85e3080a5b2edddb670f6207e34ca7bb6310": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a string repository name, matching the required string 'repo' input for CONSUMER, and PRODUCER requires no inputs."
+  }
+ },
+ "b9061e9096ebaee08bcc5ee025ec87d7f23c7926": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, though it requires org input."
+  }
+ },
  "b926457de0fd7aadf2c652a7aa5c52d94994bd92": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_GET_ISSUE_COMMENTS outputs 'comments[].id' (integer) which matches the 'comment_id' (integer) needed by GITHUB_GET_AN_ISSUE_COMMENT."
+  }
+ },
+ "b96c690fc2ae188215084b6a61afca4526c2325e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' which is the repository name needed for the 'repo' input, and requires no inputs."
   }
  },
  "b99e45e536cca4ea0ab2f27cd8ad2bb0f0402b68": {
@@ -8408,6 +9992,14 @@
    "reason": "GITHUB_CLEAR_REPOSITORY_CACHE_BY_KEY outputs cache-related fields (id, key, ref, etc.) but does not output a userId (GitHub user node ID) needed by the consumer."
   }
  },
+ "b9e420a5b617c501f5d9104ec0e3409aac415164": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires hook_id as input, so it cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
  "b9eb10e87e6cbd60242bcb507d636a94ef41208a": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -8422,6 +10014,22 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' which is a valid username/organization name that can be used as the 'owner' parameter."
+  }
+ },
+ "b9f818ad61c614993769954050bd36e3b62427e0": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, and requires no inputs."
+  }
+ },
+ "ba0168a4b3c2875487a2f74c18b0dfbae2684da2": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot provide the repo value without already knowing it."
   }
  },
  "ba1733c45013a9a2c9510c903e30d4bb16319cd5": {
@@ -8443,6 +10051,22 @@
     "GITHUB_SEARCH_REPOSITORIES"
    ],
    "user_provided": false
+  }
+ },
+ "ba3089d0175dc8cbf6b98283d20716d643061442": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires 'repo' as input to retrieve repository details, so it cannot be called without already knowing the value needed by CONSUMER."
+  }
+ },
+ "ba372faeaae671ac0360baacb2c7e5d8175b93d1": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_THE_AUTHENTICATED_USER outputs 'login' (string) which is a valid username identifier that can be used as the 'owner' input for GITHUB_LIST_ENVIRONMENTS."
   }
  },
  "ba47d0ea746c14d2036bdb2881700a344cdc1423": {
@@ -8475,6 +10099,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' which is the account owner string, matching the 'owner' input requirement of GITHUB_LIST_TIMELINE_EVENTS_FOR_AN_ISSUE."
+  }
+ },
+ "ba7e7b76ce6c452f2258152d3a96f29709875380": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs items[].name (string) which is the repository name needed for CONSUMER's repo input, and can be called with only the required q parameter."
   }
  },
  "badbb0e0fb3fffcea41ba0d4663d153c2c5a6fe5": {
@@ -8567,6 +10199,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs items[].owner.login (string) which is a valid account owner identifier for CONSUMER's owner input, and PRODUCER only requires q which is not the owner value."
+  }
+ },
+ "bc7e1f94d98206dd9a2f5871dc88f62183a1a58e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_RELEASE_ASSET requires 'asset_id' as input, so it cannot be called without already knowing the value it would provide."
   }
  },
  "bcb5dce0cfdd1c11126edfcbc3c7009dfe666650": {
@@ -8695,6 +10335,14 @@
    "reason": "The producer GITHUB_LIST_COMMITS outputs a list of commits, each with a 'sha' field of type string, which matches the 'commit_sha' input of type string required by the consumer GITHUB_LIST_COMMIT_COMMENTS. The producer can be called without knowing the commit_sha."
   }
  },
+ "be6a2d95bfd8a77e76fcf239bd646805829b10d8": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "The producer requires runner_id as input, so it cannot be called without already knowing the value needed by the consumer."
+  }
+ },
  "be927f3f15c77aacb8fc8cf662beeae89201e005": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -8789,6 +10437,14 @@
    "reason": "The PRODUCER output field `number` refers to a discussion comment number, not a pull request number, which is required by the CONSUMER."
   }
  },
+ "c0ed37e22331de44409c3598717b804d1d7854db": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+  }
+ },
  "c0f23b72673c386241b52ffbbc4212d095fbe870": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -8870,6 +10526,14 @@
    "user_provided": false
   }
  },
+ "c27701bde16baeef0af3c697a7ec3078be14dc51": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (the repository name) which can be passed as the 'repo' input to CONSUMER, and PRODUCER requires no inputs."
+  }
+ },
  "c2927f3c8756cab040050df1cef3c4e3e4bc6e67": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -8898,12 +10562,28 @@
    "reason": "PRODUCER outputs repositories[].name which is a repository name, matching the repo input requirement."
   }
  },
+ "c2adb0c92377bfae4419d5a3a6dc207e0511c111": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing the owner."
+  }
+ },
  "c3149a35d600a196c0ddbf9fb92ffacbc4b384ee": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs 'repositories[].name' field (string) which is the repository name needed by GITHUB_SET_REPO_ALLOWED_ACTIONS, and the producer only requires org input."
+  }
+ },
+ "c31f0f7af37260d02ccd5a37f9758daa0085c3b5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type, and can be called without already knowing the repo name."
   }
  },
  "c36762cba4dda02c00b3864126ed7be8a3191948": {
@@ -8962,6 +10642,14 @@
    "reason": "GITHUB_CREATE_AN_ORGANIZATION_WEBHOOK outputs id (integer) which matches the hook_id input requirement, and can be called without needing hook_id."
   }
  },
+ "c3fdaa044cdfc3f7a2ae7e635bc57fb152ffd9b0": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_THE_AUTHENTICATED_USER outputs login which is the username that can be used as the owner input."
+  }
+ },
  "c4083399179a959e128f2010312be8bb98767ca8": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -8986,6 +10674,14 @@
    "reason": "GITHUB_CREATE_AN_ISSUE_COMMENT outputs id which is an integer comment identifier that can be used as comment_id for deletion."
   }
  },
+ "c48a64f709dc90e4a47310d03989f283877e93e2": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs webhooks[].id (integer) which matches CONSUMER's hook_id requirement, and PRODUCER only needs org to be called."
+  }
+ },
  "c4a5e03aab3d7d37a58f98d9d301b0e2b89d98e2": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -9008,6 +10704,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without inputs (does not require repo)."
+  }
+ },
+ "c56c6b54e72a5e78141027252e5621889c68593f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_USER outputs 'login' which is a valid username/owner identifier, and can be called with only a username without needing the owner value first."
   }
  },
  "c58b33ef747630db632f5cf31aaef1ccf2021dc4": {
@@ -9088,6 +10792,14 @@
    "reason": "PRODUCER outputs pull_requests[].number (integer) which matches CONSUMER's pull_number input requirement (integer), and PRODUCER can be called with only owner and repo."
   }
  },
+ "c711561bdef6bb03eb8797037e3f44365d4c6639": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is the account username/owner, matching the required string 'owner' input for CONSUMER, and PRODUCER requires no inputs."
+  }
+ },
  "c73cf68d01fdeea7474137973c2da92915e60ed6": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9126,6 +10838,14 @@
   "result": {
    "verdict": "no",
    "reason": "PRODUCER does not output a 'build_id' field; it only outputs build metadata without the build identifier."
+  }
+ },
+ "c80da8ca7c6e02c4fecce65ab026dcff4098a7cd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "PRODUCER requires repo as input, so it cannot be called without already knowing the value needed by CONSUMER."
   }
  },
  "c89cd7c8cf0b4ff8c015d79f8f336ba424bb7202": {
@@ -9168,6 +10888,14 @@
    "reason": "PRODUCER outputs repositories[].owner.login which is the owner username/organization name that CONSUMER requires for owner input."
   }
  },
+ "c98a8a0069940df6c7a0c6ef7cef479660d59878": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string), which is the repository name needed for the 'repo' input."
+  }
+ },
  "c9a78f377b82049d1ff7034f0779dcb6ad6d0020": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -9187,6 +10915,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs organizations[].login which is the organization name that can be used as the org input."
+  }
+ },
+ "c9baad56a823159992b0884eb63f96bf45bc931e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_PROJECT_ITEMS_FOR_USER outputs 'items[].id' (number) which matches the required 'item_id' (integer) input for GITHUB_GET_ORGANIZATION_PROJECT_ITEM."
   }
  },
  "ca20a08e3a2e7f42524512e6813dc9cd43520db0": {
@@ -9227,6 +10963,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type for GITHUB_GET_CUSTOM_DEPLOYMENT_PROTECTION_RULE."
+  }
+ },
+ "ca861f59e73c9d27b907b6b7bc94da96a0dfa31b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login (the account owner login) which can be passed as the 'owner' input to CONSUMER, and PRODUCER requires no inputs."
   }
  },
  "cab517f79f458d3651352dc01a15433663f8f6b4": {
@@ -9307,6 +11051,14 @@
    "user_provided": true
   }
  },
+ "cb170c54187852a86f9877c243062025a968f60d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS outputs 'organizations[].login' (string) which is the organization name, and requires no inputs."
+  }
+ },
  "cb5413718421b9d4a41e72b05bcffab8027f200d": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9379,6 +11131,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login (string) which is the username matching the owner input requirement, and can be called without already knowing the owner."
   }
  },
+ "cdb315b22a3f352a13e699df914a6edf1b8d8eb3": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_WEBHOOKS outputs webhooks[].id (integer) which matches the required 'hook_id' input for GITHUB_GET_AN_ORGANIZATION_WEBHOOK, and the producer can be called without already knowing the hook_id."
+  }
+ },
  "ce26f7c13be050173d6b3c40991c3f45156094c0": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9419,6 +11179,14 @@
    "reason": "The 'owner.login' field from GITHUB_LIST_REPOSITORIES output is a string and can be used as the 'owner' input for GITHUB_LIST_TIMELINE_EVENTS_FOR_AN_ISSUE, and GITHUB_LIST_REPOSITORIES has no required inputs."
   }
  },
+ "cec21e222050fc6bf51cdff0685fdb283fc37f25": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "The producer outputs organizations[].login which is the organization name/login needed for the org parameter, and requires no inputs."
+  }
+ },
  "cec94a9a9227f8c535536e2ba8d5b3a11cddf676": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9433,6 +11201,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_CREATE_A_GIST outputs id (string) which matches the gist_id input requirement, and can be called with only files."
+  }
+ },
+ "cedcf45ed4f4ca0aa98567bd49a044a1788203f5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with just owner and repo without needing the ref value."
   }
  },
  "cf05a26c5c9079621e60555a197d6cf3e0c511b7": {
@@ -9544,6 +11320,14 @@
    "reason": "The producer GITHUB_LIST_REPOSITORIES outputs 'repositories[].id' which is an integer, matching the 'repository_id' integer input required by the consumer GITHUB_REMOVE_SELECTED_REPO_FROM_ORG_VARIABLE, and the producer has no required inputs."
   }
  },
+ "d0426c37ebace780f45532a119c29bf5f63113c2": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER requires no inputs and returns organizations[].login which is the organization name needed for the 'org' parameter."
+  }
+ },
  "d04c20e8634e42250552640407f949763f2d0f76": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9552,12 +11336,28 @@
    "reason": "GITHUB_LIST_PACKAGE_VERSIONS_FOR_A_PACKAGE_OWNED_BY_A_USER requires package_name as input, so it cannot be called without already knowing the value it's supposed to provide."
   }
  },
+ "d05dcf635e40ff124dd0d4d876b01bf6fed3e5ad": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REVIEW_COMMENTS_ON_A_PULL_REQUEST outputs comments[].id (integer) which matches the required comment_id input type, and the producer can be called without knowing the comment_id."
+  }
+ },
  "d087f7c585597b8fa918f6736771455d3897970e": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "no",
    "reason": "GITHUB_CREATE_A_PULL_REQUEST outputs 'id' (integer) but not 'pull_number' (integer), which is required by GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST."
+  }
+ },
+ "d08a2bc3c12741290d2ccd149439fbd1969d44df": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name (string) which matches the repo input requirement, and can be called without already knowing the repo name."
   }
  },
  "d097df9e67ebfe3d219bab54f31e15c5569b8fa2": {
@@ -9598,6 +11398,14 @@
   "result": {
    "verdict": "no",
    "reason": "GITHUB_GET_AN_ORGANIZATION requires org as input, so you must already know the organization name before calling it."
+  }
+ },
+ "d1ca024a66be42b404450ea5377056bbea6e688d": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' (string) which is a valid username identifier that can be used as the 'owner' input for GITHUB_CREATE_A_CODESPACE_FROM_A_PULL_REQUEST."
   }
  },
  "d1cfcfaf287b6d66e3586a32e665f646692920db": {
@@ -9740,6 +11548,14 @@
    "user_provided": false
   }
  },
+ "d3da0b52c5846513359084b393948fffec2a2cf3": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs 'organizations[].login' (string) which is the organization name, and can be called with just a username."
+  }
+ },
  "d3ed742cd142e655a0344b4fa29da242156da618": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9754,6 +11570,22 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login (string) which is the organization name matching the org input requirement, and can be called without already knowing the org."
+  }
+ },
+ "d412bd713ec804267f6de5f1c509b75258ef6967": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name needed for repo, and requires no inputs."
+  }
+ },
+ "d42deef893c21a80a3938fe6eb18fe019f1b416a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type, and can be called without already knowing the repo name."
   }
  },
  "d4600bc7d33aad9314f12760795b9479376cda00": {
@@ -9881,6 +11713,14 @@
    "reason": "GITHUB_LIST_ORGANIZATIONS outputs 'organizations[].login' which is the organization name string, matching the 'org' input requirement of GITHUB_LIST_ORG_PACKAGE_VERSIONS."
   }
  },
+ "d66b1a8c2ad9d12d5e3beedd3c9bcbba4cd37275": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without already knowing the repo value."
+  }
+ },
  "d6bcce55e776e4a3571bb7a33541edd6630132e8": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -9903,6 +11743,14 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without inputs (does not require repo)."
+  }
+ },
+ "d821955c7c69d0d2dc1020273f04f5f5eab8e783": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs 'items[].name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with only a search query."
   }
  },
  "d887eaa68a23694cc452eac67bdc6614338892eb": {
@@ -9929,6 +11777,14 @@
    "reason": "GITHUB_GET_AN_ORGANIZATION requires org as input, which is the same identifier needed for owner, creating a circular dependency."
   }
  },
+ "d8bd92b506132b5d7142f8e2bc289dd6e2accae5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is a repository name matching CONSUMER's repo requirement, and PRODUCER can be called with just username."
+  }
+ },
  "d8bf5e9230809791e632bfd490c7dcc9e95e7914": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -9943,6 +11799,14 @@
   "result": {
    "verdict": "no",
    "reason": "GITHUB_SEARCH_USERS outputs user logins, not organization names, and the consumer needs an organization name for the 'org' parameter."
+  }
+ },
+ "d93144c9501f41e7546555996b1744332400729b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER outputs organizations[].login which is the organization name needed for org, and requires no inputs."
   }
  },
  "d9aab680ebbec75edc681132c4251c70f9af7fbc": {
@@ -9996,6 +11860,14 @@
    "reason": "PRODUCER requires comment_id as input, so it cannot be called without already knowing the value it is supposed to provide."
   }
  },
+ "da6043bdaa32af6e7776afe93f90f80d240b0832": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER outputs 'organizations[].login' (string) which is the organization name, and requires no inputs."
+  }
+ },
  "da774833f40f5f270af3936070831538d4705029": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -10028,6 +11900,22 @@
    "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name string needed for the repo input of GITHUB_LIST_ARTIFACTS_FOR_A_REPOSITORY, and requires no inputs."
   }
  },
+ "db4dfef7f2d1eb15998fb15c2a23a4d46a31f294": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which matches CONSUMER's repo input requirement (string repository name), and PRODUCER only needs username."
+  }
+ },
+ "db682f7330a94aa1c9d81982dde31ff43fbb928a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER only requires org to be called."
+  }
+ },
  "db6ecbd8285c7ef9079183f16bcb080189e968b3": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -10056,6 +11944,14 @@
   "result": {
    "verdict": "no",
    "reason": "PRODUCER creates an item in a user-owned project but CONSUMER requires an organization-owned project item_id, which are different project types."
+  }
+ },
+ "dc20eda82643ab5b9aaab74076cc7290f4817042": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' (string) which is the account owner login, matching the 'owner' input requirement, and requires no inputs."
   }
  },
  "dc44000239824754cefadb00b24e467012d7cd8c": {
@@ -10141,6 +12037,14 @@
    "reason": "PRODUCER outputs number (integer) which is the issue number, and PRODUCER can be called without already knowing the issue_number."
   }
  },
+ "df41d7f961c4a6a8fbe97392f4329ebe123e6439": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs `organizations[].login` (string) which matches CONSUMER's `org` requirement (organization name), and PRODUCER requires no inputs."
+  }
+ },
  "df73587c77ca499190a7662d62af3cb9edb65c9d": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10181,6 +12085,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which matches the repo name string needed, and requires no inputs."
   }
  },
+ "e05065d6bbf9e0b5c254faf7bfe395969586ada6": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing that specific owner value."
+  }
+ },
  "e0535cd77a97410cffedd1adbe0e78d999dde606": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10205,12 +12117,28 @@
    "reason": "The PRODUCER output contains 'data.projects[].number' (integer) which refers to a project number, but the CONSUMER expects an 'issue_number' (integer), which is a different kind of entity."
   }
  },
+ "e064a0f521dd34ba53dbe90d3e98d96ef3858c69": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' which is a repository name, matching the 'repo' input requirement, and can be called without already knowing the repo name."
+  }
+ },
  "e08864f2011dba132172270cb30c090e4548bec4": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "The producer's output field 'source.branch' is a string, which is a valid type for the consumer's 'branch' input, and the producer can be called without knowing the branch name."
+  }
+ },
+ "e090803b1a32cfb12898cda66eb36911e5e8b2ba": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "The producer requires username as input, so it cannot be called without already knowing a user identifier."
   }
  },
  "e0d717315825d0c7cc7bb4d040a457b6fe11f9ad": {
@@ -10349,6 +12277,14 @@
    "reason": "The PRODUCER's output contains 'slug' (string), which is a valid value for the CONSUMER's 'team_slug' (string), and the PRODUCER can be called without knowing this value."
   }
  },
+ "e30021ff1ca37966cd60cecb7173c157c8cbf075": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with owner and repo already known."
+  }
+ },
  "e30c0d522187e4ff639a55a918f0d43ebf9216ac": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10357,12 +12293,28 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a valid repository name string that can be passed as 'repo', and requires no inputs."
   }
  },
+ "e31322d5b8bb9eb90228703f59b96bdc6ebf89e0": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_USERS outputs items[].login which is a GitHub username (handle) matching the required string type for the username input, and the producer can be called with just a query string."
+  }
+ },
  "e3366a12306f09f965b42b4eb2cb60070d038c1a": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs items[].name (string) which is a valid repository name for the CONSUMER's repo input, and PRODUCER can be called with just the required q parameter."
+  }
+ },
+ "e341ca0915f89cafab4b4cb741781098549de82e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "The producer outputs organizations[].login which is a valid owner identifier that the consumer accepts."
   }
  },
  "e35923c964695354b3c742f6f4b5ee1696a03bfc": {
@@ -10443,6 +12395,22 @@
    "reason": "The PRODUCER output `teams[].slug` is a string and matches the CONSUMER's `team_slug` input type, and the PRODUCER can be called without already knowing that value."
   }
  },
+ "e450031a7088390acadb85c32df27d7a48c61051": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_REPOSITORY_OWNER outputs 'login' (string) which matches the owner account name needed by GITHUB_GET_A_BRANCH, and can be called with just a login input."
+  }
+ },
+ "e49a0e699eab7aa197278e46dc45d9d7e8b0502a": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type."
+  }
+ },
  "e4b5c7b6f26ec1ddb6a14207fdc5c71ccb9e3bf5": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10491,12 +12459,28 @@
    "reason": "The PRODUCER output does not contain a field that is a valid value for the CONSUMER's 'secret_name' input, as 'secret_name' requires a string representing a secret name, and the PRODUCER output only contains team-related information."
   }
  },
+ "e596e534380b6044225c07f264dcb46901e7279f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing that specific owner value."
+  }
+ },
  "e5971696a5abf657f682c8189535cf5b2283ee40": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
   "result": {
    "verdict": "yes",
    "reason": "The 'owner.login' field from GITHUB_LIST_REPOSITORIES output is a string and can be used as the 'owner' input for GITHUB_DELETE_COMMIT_COMMENT, and GITHUB_LIST_REPOSITORIES has no required inputs."
+  }
+ },
+ "e5e53750d815dd9d3f5e04ba683495b56a35ce81": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].owner.login which is the username/organization name needed for the owner input, and only requires username as input (not owner)."
   }
  },
  "e6483ed643d8476b9d0cc9ca0cab52ff21a85b22": {
@@ -10651,6 +12635,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is the repository name needed for the repo input, and can be called with just a username."
   }
  },
+ "e98fe31ab8305d53a7b7feff8e59b3f55360ade5": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires repo as input, so it cannot be called without already knowing the value needed by the consumer."
+  }
+ },
  "e9af192ba80b91870335ee3a15cdcc013cf3b4fb": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10739,6 +12731,14 @@
    "reason": "The PRODUCER output `number` is an integer and matches the CONSUMER's `issue_number` input type, and the PRODUCER can be called without knowing the issue_number."
   }
  },
+ "eb42dd7f1bc6e04e0cd4291c8b16c9dad97243cd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name (string) which is the repository name needed for CONSUMER's repo input, and can be called with only username."
+  }
+ },
  "eb8018666fee46dc01de42b1d937cd06570fce1e": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10805,6 +12805,14 @@
    "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only the required 'q' parameter."
   }
  },
+ "ecaf3b39ef121bda568b35238bc4a4296ba0c3c1": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+  }
+ },
  "ecb515000bd49427329aeb3e0271e69b52825b3e": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10821,6 +12829,14 @@
    "reason": "The 'login' field from GITHUB_LIST_ORGANIZATIONS output is a string and can be used as the 'org' input for GITHUB_LIST_ORG_PACKAGE_VERSIONS, and GITHUB_LIST_ORGANIZATIONS has no required inputs."
   }
  },
+ "ece6f5ae1e630aa032557a19540b9ce4dee38507": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string), which is the repository name needed for the 'repo' input."
+  }
+ },
  "ecf417e3b91bbe2a41c4521c49a9af3b200fec2c": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -10835,6 +12851,22 @@
   "result": {
    "verdict": "yes",
    "reason": "PRODUCER outputs organizations[].login which is the organization name string, matching the org input needed by CONSUMER."
+  }
+ },
+ "ed3b712658ced4cff4cc48dcaf6135355ed350dd": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing the owner."
+  }
+ },
+ "edbafdf391231a94c8120cc28b8bdeccd28b99bf": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].owner.login which is a username that can be used as the owner input."
   }
  },
  "edbbea5880e05ed2b12c8ce1568481865c55e647": {
@@ -10881,6 +12913,30 @@
   "result": {
    "verdict": "no",
    "reason": "The PRODUCER output contains 'enterprise.slug' which is a string, but the CONSUMER expects a 'team_slug' which is a different kind of entity."
+  }
+ },
+ "eef826ed29690ffa9ef6fac521ef4281c8102a59": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "The producer outputs login field which is a valid owner identifier that the consumer accepts."
+  }
+ },
+ "ef03370c0f016407d5dafac7125567cfa8227a62": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without already knowing the repo value."
+  }
+ },
+ "ef1c707135e9282121ebfcfb84a1b1f2c4dd3413": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_BRANCH outputs a branch name, not a tag name; branches and tags are different Git entities."
   }
  },
  "ef32f67057c8ec3c6896234fe6259c4c23269b84": {
@@ -10979,6 +13035,14 @@
    "reason": "The PRODUCER GITHUB_CREATE_AN_ISSUE outputs 'number' which is an integer and matches the 'issue_number' input type of the CONSUMER GITHUB_SET_LABELS_FOR_AN_ISSUE, and the producer can be called independently."
   }
  },
+ "f120b71a34179650beba504667a64904a221bc18": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY outputs owner.login (a string login), but requires owner as input, creating a circular dependency."
+  }
+ },
  "f125c410a556b250b1be886beecbfed620276569": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -11017,6 +13081,14 @@
   "result": {
    "verdict": "yes",
    "reason": "GITHUB_SEARCH_USERS outputs items[].login which is a username/login string that can be used as the owner input."
+  }
+ },
+ "f232a2182d530bf9d1f90fc9e12606c8c88be003": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so you must already know the repository name before calling it."
   }
  },
  "f240c491f4e0c9b226139d6572917908f58abfa3": {
@@ -11164,6 +13236,14 @@
    "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name (string) which matches the repo input requirement, and can be called without already knowing the repo value."
   }
  },
+ "f56daac7c3b11ce1180b9cb0d92d40d025639a92": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_GET_PULL_REQUESTS outputs 'pull_requests[].number' (integer) which matches the required 'pull_number' input (integer) for GITHUB_LIST_COMMITS_ON_A_PULL_REQUEST."
+  }
+ },
  "f5a02089062e9d4f6f692261687a524fe7923af0": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "propose",
@@ -11176,6 +13256,14 @@
     "GITHUB_GET_A_REPOSITORY"
    ],
    "user_provided": false
+  }
+ },
+ "f5c126122de23abd47c4c23000ffafe1f69b7f3e": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs `number` (integer) which matches CONSUMER's `issue_number` requirement, and PRODUCER can be called without knowing the issue number beforehand."
   }
  },
  "f5e9221b5c43c3c3041857afb0345fc88551e431": {
@@ -11284,6 +13372,14 @@
    "reason": "GITHUB_GET_A_REPOSITORY requires repo as input to be called, so it cannot provide the repo value without already knowing it."
   }
  },
+ "f8980b491a556fdba42af1031bf855f875804014": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_THE_AUTHENTICATED_USER returns user profile information with no organization name field in its output."
+  }
+ },
  "f89dc59bb54404748eb223698be2a68a051a3783": {
   "model": "google/gemini-2.5-flash",
   "kind": "verify",
@@ -11338,6 +13434,14 @@
    "reason": "CONSUMER needs team_slug (string), but PRODUCER outputs pull request data with no team-related fields."
   }
  },
+ "f90b7b0f689a19b8c1d3d97e26239061b42f667b": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs owner.login (string) which is a valid owner identifier, though PRODUCER requires owner as input which creates circularity for discovering new owners."
+  }
+ },
  "f9318840b1eb3db15e8f10bb7911b267beb0ce96": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -11368,6 +13472,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The producer's output contains 'members[].login' which is a string, matching the consumer's 'username' input type, and the producer can be called without knowing the username."
+  }
+ },
+ "f9a75d9ccce555dea6cf7cc6d9021ae48f3d3a16": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "PRODUCER outputs 'repositories[].owner.login' which is the account owner login and matches the 'owner' input requirement (a string identifier for the account owner)."
   }
  },
  "f9c2511d32da62b919d08821131d7d2949eeed2c": {
@@ -11437,6 +13549,14 @@
    "reason": "GITHUB_GET_AN_ORGANIZATION requires 'org' as input, so it cannot be called without already knowing the value needed by GITHUB_CREATE_A_REMOVE_TOKEN_FOR_AN_ORGANIZATION."
   }
  },
+ "fb3d981b635611a0c759f553b0490276f1e52735": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_CREATE_A_PROJECT_COLUMN outputs 'id' (integer) which matches the required 'column_id' (integer) input type, and can be called without knowing the column_id."
+  }
+ },
  "fb5a3628cc995e5bb2a5251a7e9eb12df52b909e": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -11459,6 +13579,14 @@
    "user_provided": false
   }
  },
+ "fb6ebe1c774989fc660ae928d52e3b368ada5a97": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "no",
+   "reason": "GITHUB_GET_A_PULL_REQUEST requires 'pull_number' as input, so it cannot provide that value without already knowing it."
+  }
+ },
  "fbc329877b954ec7f7649b9d9e334ab6031e8b79": {
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
@@ -11473,6 +13601,14 @@
   "result": {
    "verdict": "yes",
    "reason": "The PRODUCER GITHUB_LIST_ORGANIZATIONS outputs 'organizations[].login' which is a string, matching the 'org' input type of the CONSUMER, and the PRODUCER has no required inputs."
+  }
+ },
+ "fbe64832ed48b5e873816bc8b093bc449d315e8f": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "kind": "verify",
+  "result": {
+   "verdict": "yes",
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' which is the repository name needed for the 'repo' input, and requires no inputs."
   }
  },
  "fbf3e8fba8e6f5a43365a9e367443d0d402da401": {
