@@ -6,7 +6,7 @@
     "generate": "node --import tsx src/generate.ts",
     "selfcheck": "node --import tsx src/selfcheck.ts",
     "test": "node --import tsx --test test/generator.test.ts",
-    "eval": "node --import tsx src/eval.ts"
+    "eval": "node --import tsx eval/run.ts"
   },
   "dependencies": {
     "openai": "^6.48.0"
