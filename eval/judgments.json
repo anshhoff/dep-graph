@@ -354,7 +354,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value needed for the consumer."
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "064c6786c539d269f7eceec5812b5e03a084a97b": {
@@ -530,7 +530,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+   "reason": "PRODUCER outputs repositories[].name which is the repository name needed for repo input, and can be called with just org."
   }
  },
  "09767cfbe59d144bd13f4447cbbb2bcb47e2c854": {
@@ -719,7 +719,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "PRODUCER requires repo as input, which is the same value CONSUMER needs, violating condition 2."
+   "reason": "PRODUCER requires repo as input but CONSUMER also needs repo, creating a circular dependency."
   }
  },
  "0c00bae14a4b834abe8644f90b1abde73bd6deb9": {
@@ -952,7 +952,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name string needed for the repo input, and requires no inputs."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a valid repository name string, and can be called without already knowing the repo value."
   }
  },
  "11665726d9e03b4eed6cca29a3009c591c0564a1": {
@@ -1056,7 +1056,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_PULL_REQUEST requires 'pull_number' as input, so it cannot be called without already knowing the value needed by the consumer."
+   "reason": "GITHUB_GET_A_PULL_REQUEST requires 'pull_number' as input, so it cannot be called without already knowing the value it would provide."
   }
  },
  "12cbf313fc68c63720f36be1cc3e7cf6d8929241": {
@@ -1298,7 +1298,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs runners[].id as integer matching runner_id requirement, and can be called with owner and repo without needing runner_id."
+   "reason": "PRODUCER outputs runners[].id as an integer matching the runner_id input requirement, and requires only owner and repo."
   }
  },
  "153f3c10d166009abb02db42d527c919b9e9568e": {
@@ -1556,7 +1556,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs 'name' field (repository name) which matches the 'repo' input requirement, and PRODUCER requires only owner and repo inputs (not the repo name itself as output)."
+   "reason": "PRODUCER outputs 'name' field (repository name string) which matches CONSUMER's 'repo' input requirement, and PRODUCER can be called with just owner and repo without needing the repo name beforehand."
   }
  },
  "1a6293e6bea3405224ef6ccec6d7f43d33d75a1d": {
@@ -1596,7 +1596,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_TAG outputs 'tag' (string) which is the tag name, matching the required 'tag_name' (string) input."
+   "reason": "GITHUB_GET_A_TAG outputs 'tag' (string) field which is the tag name, matching the required 'tag_name' (string) input."
   }
  },
  "1b7af71d78ca492ebbdea29da13891e400716b23": {
@@ -1636,7 +1636,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs 'login' field which is the authenticated user's login name and can serve as the 'owner' input for repositories they own."
+   "reason": "PRODUCER outputs 'login' field which is the authenticated user's login string that can serve as the repository owner for CONSUMER, and PRODUCER requires no inputs."
   }
  },
  "1bce380eae33f08490b004cd6772fdeb048d3315": {
@@ -1889,7 +1889,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].owner.login which is a valid owner string and can be called with just org."
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].owner.login which is a valid owner string and only requires org (not owner)."
   }
  },
  "2015796aa93278ddfce304a4930161afe83665d2": {
@@ -2058,7 +2058,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type for GITHUB_DELETE_REPO_CODESPACE_SECRET_BY_NAME."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string, matching the required 'repo' input type and can be called without prerequisites."
   }
  },
  "239b3a1f5a9edac4645bb3625fad97cf3548a424": {
@@ -2310,7 +2310,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_REPOSITORY requires owner as input, so you must already know the owner value before calling it."
+   "reason": "GITHUB_GET_A_REPOSITORY requires owner as input, so it cannot provide the owner value without already knowing it."
   }
  },
  "2848bafb74566f4e5fbf94070d0cd5deb37677a7": {
@@ -2460,7 +2460,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' (string), which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS."
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' (string) which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS, and the producer requires owner/repo inputs that don't include the owner value being produced."
   }
  },
  "2aacbc27ea959378d355763f9a953bf73609163a": {
@@ -2500,7 +2500,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_USER outputs 'login' (string), which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS."
+   "reason": "GITHUB_GET_A_USER outputs 'login' (string) which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS, and the producer requires only username which is independent of the owner value."
   }
  },
  "2b5a56862ee5b662cac9806727952698fc94aca3": {
@@ -2548,7 +2548,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_BRANCHES outputs branches[].name which is a valid branch name string and can be called without knowing the branch name."
+   "reason": "GITHUB_LIST_BRANCHES outputs branches[].name which is a valid branch name string and does not require branch as input."
   }
  },
  "2c1f8f37b7c4cef37cc4f5716ad9ae8f560811f4": {
@@ -2584,7 +2584,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name which is the repository name string needed for the repo input, and only requires a search query."
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name which is a valid repository name string, and can be called without already knowing the repo value."
   }
  },
  "2d1f7321e5b773bb23a02c1c4070d18b666f93a9": {
@@ -2716,7 +2716,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+   "reason": "PRODUCER outputs repositories[].name which is the repository name needed for repo input, and requires no inputs."
   }
  },
  "2fd5c0a18d036b5524353e895b89374cfafa66f9": {
@@ -2802,7 +2802,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with just a username."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' (string) which is the repository name, valid for the 'repo' input of GITHUB_LIST_PULL_REQUESTS_FILES."
   }
  },
  "31d7ba50cf37fa9f37a148970840c045ba56ad83": {
@@ -2917,7 +2917,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs secrets[].name for Dependabot secrets which matches the 'secret_name' input needed by CONSUMER, and can be called with only org."
+   "reason": "PRODUCER outputs secrets[].name for Dependabot secrets which matches the 'secret_name' input type needed by CONSUMER, and can be called with only org."
   }
  },
  "33c6193c3f9d8dded17e2b1eb0b585392959ea65": {
@@ -2925,7 +2925,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is the repository name string needed for the repo input, and requires no inputs."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a valid repository name string, and can be called without already knowing the repo value."
   }
  },
  "33d4b0e24d34925be1aa3e4b9f46ddda85716f40": {
@@ -3067,7 +3067,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is the repository name string needed for the repo input, though it requires username."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a valid repository name string, and can be called without already knowing the repo value."
   }
  },
  "373bff5914283c8b8c6b668222cddf329bcb1f27": {
@@ -3188,7 +3188,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing the owner."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].owner.login which is the username/organization name needed for the owner parameter."
   }
  },
  "39dcd19da16d477bf604753032271cf1b78f3750": {
@@ -3244,7 +3244,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_RELEASE outputs assets[].id (integer) which matches the required 'asset_id' input for GITHUB_UPDATE_A_RELEASE_ASSET, and the producer can be called without already knowing the asset_id."
+   "reason": "GITHUB_GET_A_RELEASE outputs assets[].id (integer) which matches the required 'asset_id' input for GITHUB_UPDATE_A_RELEASE_ASSET, and the producer can be called with owner, repo, and release_id without needing the asset_id."
   }
  },
  "3b5d33f5a4fafddbc8396955f7d3449d2051e8e1": {
@@ -3324,7 +3324,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs items[].login which is a username that can be passed to CONSUMER's username input."
+   "reason": "PRODUCER outputs items[].login which is a username/login that can be used as the username string for CONSUMER."
   }
  },
  "3c65a6db3b03a3ce307983f29e8092d409f86d4d": {
@@ -3370,7 +3370,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name string needed for the repo input, and requires no inputs."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a valid repository name string, and can be called without already knowing the repo value."
   }
  },
  "3d4789e532291a633f1af6749453132573a54f46": {
@@ -3394,7 +3394,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only username."
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the CONSUMER's repo input requirement, and PRODUCER requires only username."
   }
  },
  "3daed0f5af81ebe24e7fcb1e068d5180bf34a3b1": {
@@ -3458,8 +3458,8 @@
   "model": "anthropic/claude-sonnet-4.5",
   "kind": "verify",
   "result": {
-   "verdict": "no",
-   "reason": "PRODUCER requires 'repo' as input, so it cannot be called without already knowing the value needed by CONSUMER."
+   "verdict": "yes",
+   "reason": "PRODUCER outputs name field which is a repository name string, matching the CONSUMER's repo input requirement, though PRODUCER already requires repo as input (circular but technically valid per the schema)."
   }
  },
  "3ebf476d936d75c972f9ed63154c290133f3aa68": {
@@ -3467,7 +3467,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs items[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only the required 'q' parameter."
+   "reason": "PRODUCER outputs items[].name which is a repository name string, matching the CONSUMER's repo input requirement, and PRODUCER requires only q (search query)."
   }
  },
  "3f010421cb412bd574797428423cca794d2a40ab": {
@@ -3555,7 +3555,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without needing the repo value beforehand."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs 'repositories[].name' which is the repository name needed for the 'repo' input, and can be called with just a username."
   }
  },
  "409137e8c1cd814ae1656a16da842055a53a7627": {
@@ -3729,7 +3729,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as a required input, so it cannot be called without already knowing the value it would provide."
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot provide the 'repo' value without already knowing it."
   }
  },
  "4406e612a85084f45e61c987a1a1a23da79806f0": {
@@ -3981,7 +3981,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and requires no inputs."
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the CONSUMER's repo input requirement, and PRODUCER requires no inputs."
   }
  },
  "48de823d90a6395b3f9c91a707d5079d5252ad65": {
@@ -4009,7 +4009,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATION_MEMBERS outputs members[].login which is a GitHub username (handle) matching the required string type for the username input, and the producer only needs the org parameter."
+   "reason": "GITHUB_LIST_ORGANIZATION_MEMBERS outputs members[].login which is a GitHub username (handle) matching the required string type for the username input, and the producer only needs org as input."
   }
  },
  "492dadae9a9336793963deefcd3ca73a26f6d880": {
@@ -4111,7 +4111,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and requires no inputs."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name, valid for the 'repo' input of GITHUB_LIST_PULL_REQUESTS_FILES."
   }
  },
  "4a1d195a71f9e071cb733e52cf1eeadbb88a259d": {
@@ -4315,7 +4315,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER requires no inputs to be called."
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "4da1b577e4f01b65657ca915c71eeef13cc83c18": {
@@ -4355,7 +4355,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' (string) which is the account owner name needed by GITHUB_GET_A_BRANCH, though it requires owner/repo inputs already."
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'owner.login' field (string) that matches the required 'owner' input type for GITHUB_GET_A_BRANCH."
   }
  },
  "4e4fbe59ed903166bc91c064d2255235e00f66e2": {
@@ -4395,7 +4395,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER requires no inputs to be called."
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "4ed1d24abceec75d3821f64af30e88e200ad1831": {
@@ -4435,7 +4435,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs organizations[].login which is the organization name needed for org, and only requires username (not org)."
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs organizations[].login which is the organization name string needed for org, and can be called with just username."
   }
  },
  "4fa59160651f4610e9446c7ee601b1bc515d0f66": {
@@ -4815,7 +4815,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].owner.login' (string), which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].owner.login' (string) which is a valid owner identifier for GITHUB_REMOVE_STATUS_CHECK_CONTEXTS, and the producer has no required inputs."
   }
  },
  "575369cf3e1703db9c5e6a36c16db24286de0246": {
@@ -4991,7 +4991,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and can be called with only username."
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the CONSUMER's repo input requirement, and PRODUCER requires only username."
   }
  },
  "598058d3f813ecce154d3f2b5f2e61deebe4757f": {
@@ -5023,7 +5023,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without already knowing the repo value."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' which is the repository name needed for the 'repo' input, and requires no inputs."
   }
  },
  "5a3adf95d159d17f1159ddaf9085ef25057def6f": {
@@ -5680,7 +5680,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER only requires username to be called."
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "66b47d5d6f6b5d9a42ec4e4a4e00f31493d51882": {
@@ -5717,7 +5717,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with owner and repo already known."
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, valid for the 'repo' input of GITHUB_DELETE_AUTOLINK_REFERENCE."
   }
  },
  "67b6712a4087ac88f4a7c2d4989919e04a8d1f9b": {
@@ -5797,7 +5797,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the 'repo' input requirement, and requires no inputs."
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the CONSUMER's repo input requirement, and PRODUCER requires no inputs."
   }
  },
  "6866b414e0136356ae812129e673c3f19cdc19be": {
@@ -5966,7 +5966,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs 'organizations[].login' which is the organization login name and can serve as the 'owner' input for repositories owned by that organization."
+   "reason": "PRODUCER outputs 'organizations[].login' which is the organization login string that can serve as repository owner for CONSUMER, and PRODUCER requires no inputs."
   }
  },
  "6d385b7c961834a4a7a40b4fed0668f1e58ff906": {
@@ -5974,7 +5974,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is the organization name needed for the org parameter, and requires no inputs."
+   "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is the organization name string needed for the org parameter, and requires no inputs."
   }
  },
  "6d53adcb9c0b60fa8de9ca29c3cf2aa781b5b190": {
@@ -6086,7 +6086,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name (string) which is a repository name matching CONSUMER's repo requirement, and PRODUCER requires no inputs."
+   "reason": "PRODUCER outputs repositories[].name (string) which matches CONSUMER's repo requirement (repository name), and PRODUCER requires no inputs."
   }
  },
  "6fa42c6dab379e83ba1c742df9efb8de14c938a0": {
@@ -6220,7 +6220,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a repository name string, matching the required 'repo' input type and can be called without prerequisites."
   }
  },
  "70e3f9e8ca462c0394f61f120d5e58001dcf4e86": {
@@ -6266,7 +6266,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_SEARCH_ISSUES_AND_PULL_REQUESTS outputs 'items[].number' (integer) which can serve as pull_number, and can be called without knowing specific pull request numbers."
+   "reason": "GITHUB_SEARCH_ISSUES_AND_PULL_REQUESTS outputs 'items[].number' (integer) for pull requests, which matches the required 'pull_number' input type, and can be called without knowing specific pull request numbers."
   }
  },
  "71e526fc414c6329c610967246ec84a692fd6d33": {
@@ -6306,7 +6306,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].owner.login which is a valid owner string and can be called with just username."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].owner.login which is a valid owner string and only requires username (not owner)."
   }
  },
  "729d65548bb4bd8c3c6efd0ba7ee66e0762d8500": {
@@ -6346,7 +6346,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATIONS outputs organizations[].login which is an organization name string matching the 'org' input requirement, and can be called without already knowing the org value."
+   "reason": "GITHUB_LIST_ORGANIZATIONS outputs 'organizations[].login' which is the organization name needed for the 'org' input, and requires no inputs."
   }
  },
  "730879bc925c820a88c1ab0afab4037e21ba449d": {
@@ -6547,7 +6547,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' (a login string), but GITHUB_GET_A_BRANCH needs 'owner' as an account owner name, which is the login; however, the schema shows owner as a nested field under repositories, not a direct owner identifier that can be extracted as the account owner."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].owner.login' (a login string), but GITHUB_GET_A_BRANCH needs 'owner' as the account owner name, which is the login; however, the producer requires knowing which repository to get the owner from, creating a circular dependency."
   }
  },
  "77754e8a4fd6da42288fe0d1bbc10c665df99882": {
@@ -6619,7 +6619,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_CREATE_AN_ORGANIZATION_WEBHOOK outputs id (integer) which matches the required 'hook_id' input for GITHUB_GET_AN_ORGANIZATION_WEBHOOK, and the producer can be called without already knowing the hook_id."
+   "reason": "GITHUB_CREATE_AN_ORGANIZATION_WEBHOOK outputs 'id' (integer) which matches the required 'hook_id' input for GITHUB_GET_AN_ORGANIZATION_WEBHOOK, and the producer can be called without knowing the hook_id."
   }
  },
  "7837f2efd5b92727d8b0978143d6580bede2476a": {
@@ -6811,7 +6811,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_REPOSITORY requires repo as input, so it cannot be called without already knowing the value needed by the consumer."
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "7b4084286e451052de7115b72eddeb0c672a8499": {
@@ -6929,7 +6929,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_RELEASE_ASSETS outputs assets[].id (integer) which matches the required 'asset_id' input for GITHUB_UPDATE_A_RELEASE_ASSET, and the producer can be called without already knowing the asset_id."
+   "reason": "GITHUB_LIST_RELEASE_ASSETS outputs assets[].id (integer) which matches the required 'asset_id' input for GITHUB_UPDATE_A_RELEASE_ASSET, and the producer can be called with owner, repo, and release_id without needing the asset_id."
   }
  },
  "7cfea5cbe5c6c4126aecb195057305c0d8b94060": {
@@ -7057,7 +7057,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is the repository name, matching the 'repo' input requirement, and requires no inputs."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is the repository name, valid for the 'repo' input of GITHUB_LIST_PULL_REQUESTS_FILES."
   }
  },
  "7ff9dbe34fa5bda3a646e1287bc67375b73517a0": {
@@ -7089,7 +7089,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name (string) which is a repository name matching CONSUMER's repo requirement, and PRODUCER requires no inputs."
+   "reason": "PRODUCER outputs repositories[].name (string) which matches CONSUMER's repo requirement (repository name), and PRODUCER requires no inputs."
   }
  },
  "80db09922db9f40438c65f96cf63557bc4075193": {
@@ -7598,7 +7598,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs 'organizations[].login' which is the organization login name and can serve as the 'owner' input for repositories owned by that organization."
+   "reason": "PRODUCER outputs 'organizations[].login' which is the organization login string that matches CONSUMER's 'owner' input requirement, and PRODUCER only needs username (not owner)."
   }
  },
  "8a7b8d6ba4d65be4678e7a118b39571e98ca71e7": {
@@ -7759,7 +7759,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "PRODUCER requires environment_name as input, so it cannot provide that value without already knowing it."
+   "reason": "PRODUCER requires environment_name as input, so it cannot be called without already knowing the value needed by CONSUMER."
   }
  },
  "8e1175e11f5cfdcb00f1a04d9013fbb3a66402cd": {
@@ -8105,7 +8105,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "The producer outputs organizations[].login which is the organization name/login needed for the org parameter, and requires no inputs."
+   "reason": "The producer outputs organizations[].login which is the organization name/login string needed as org by the consumer, and requires no inputs."
   }
  },
  "964776eafaf13b1af95056f20094824852314943": {
@@ -8560,7 +8560,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, though it requires username input."
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, and can be called with just username."
   }
  },
  "a04bc10501acb61c28a72fd2fad517a39605469c": {
@@ -9254,7 +9254,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string), which is the repository name needed for the 'repo' input."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs 'repositories[].name' (string) which is the repository name needed for the 'repo' input, and the producer has no required inputs."
   }
  },
  "ad619cbdb0340c7064bccfb1f5cf98533b6c38e8": {
@@ -9318,7 +9318,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name (the repository name) which matches the required string input 'repo' for GITHUB_DELETE_ENVIRONMENT, and the producer can be called with only the required 'q' parameter."
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].name (the repository name) which matches the required string input 'repo' for GITHUB_DELETE_ENVIRONMENT, and the producer only requires 'q' to be called."
   }
  },
  "aebc775678167fb334e85f4e161818bd38b65dd4": {
@@ -9699,7 +9699,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs 'login' field which is the user's login name and can serve as the 'owner' input for repositories they own."
+   "reason": "PRODUCER outputs 'login' field which is the user's login string that matches CONSUMER's 'owner' input requirement, and PRODUCER only needs username (not owner)."
   }
  },
  "b543f6cfa2d21e12f5eff4b725075115869cced1": {
@@ -9793,7 +9793,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].owner.login which is a valid owner string and can be called with just the required q parameter."
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].owner.login which is a valid owner string and only requires q (not owner)."
   }
  },
  "b71644d3d7ae5192666cee2c996e24a946489e71": {
@@ -9945,7 +9945,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, though it requires org input."
+   "reason": "PRODUCER outputs repositories[].name which is a repository name string, matching the repo input requirement, and can be called with just org."
   }
  },
  "b926457de0fd7aadf2c652a7aa5c52d94994bd92": {
@@ -10029,7 +10029,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot provide the repo value without already knowing it."
+   "reason": "GITHUB_GET_A_REPOSITORY requires 'repo' as input, so it cannot be called without already knowing the value needed by the consumer."
   }
  },
  "ba1733c45013a9a2c9510c903e30d4bb16319cd5": {
@@ -10206,7 +10206,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_RELEASE_ASSET requires 'asset_id' as input, so it cannot be called without already knowing the value it would provide."
+   "reason": "GITHUB_GET_A_RELEASE_ASSET requires 'asset_id' as input to be called, so it cannot provide the asset_id without already knowing it (circular dependency)."
   }
  },
  "bcb5dce0cfdd1c11126edfcbc3c7009dfe666650": {
@@ -10442,7 +10442,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+   "reason": "PRODUCER outputs repositories[].name which is the repository name needed for repo input, and requires no inputs."
   }
  },
  "c0f23b72673c386241b52ffbbc4212d095fbe870": {
@@ -10567,7 +10567,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing the owner."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].owner.login which is the username/organization name needed for the owner parameter."
   }
  },
  "c3149a35d600a196c0ddbf9fb92ffacbc4b384ee": {
@@ -10679,7 +10679,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs webhooks[].id (integer) which matches CONSUMER's hook_id requirement, and PRODUCER only needs org to be called."
+   "reason": "PRODUCER outputs webhooks[].id (integer) which matches CONSUMER's hook_id requirement, and PRODUCER only needs org which doesn't include hook_id."
   }
  },
  "c4a5e03aab3d7d37a58f98d9d301b0e2b89d98e2": {
@@ -10893,7 +10893,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string), which is the repository name needed for the 'repo' input."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' (string) which is the repository name needed for the 'repo' input, and the producer has no required inputs."
   }
  },
  "c9a78f377b82049d1ff7034f0779dcb6ad6d0020": {
@@ -11136,7 +11136,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATION_WEBHOOKS outputs webhooks[].id (integer) which matches the required 'hook_id' input for GITHUB_GET_AN_ORGANIZATION_WEBHOOK, and the producer can be called without already knowing the hook_id."
+   "reason": "GITHUB_LIST_ORGANIZATION_WEBHOOKS outputs webhooks[].id (integer) which matches the required 'hook_id' input for GITHUB_GET_AN_ORGANIZATION_WEBHOOK, and the producer only requires 'org' to be called."
   }
  },
  "ce26f7c13be050173d6b3c40991c3f45156094c0": {
@@ -11184,7 +11184,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "The producer outputs organizations[].login which is the organization name/login needed for the org parameter, and requires no inputs."
+   "reason": "The producer outputs organizations[].login which is the organization name/login string needed as org by the consumer, and requires no inputs."
   }
  },
  "cec94a9a9227f8c535536e2ba8d5b3a11cddf676": {
@@ -11553,7 +11553,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs 'organizations[].login' (string) which is the organization name, and can be called with just a username."
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER outputs 'organizations[].login' (string) which is the organization name, and only requires a username (not the org name)."
   }
  },
  "d3ed742cd142e655a0344b4fa29da242156da618": {
@@ -11577,7 +11577,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name needed for repo, and requires no inputs."
+   "reason": "GITHUB_LIST_REPOSITORIES outputs repositories[].name which is the repository name string needed for repo, and requires no inputs."
   }
  },
  "d42deef893c21a80a3938fe6eb18fe019f1b416a": {
@@ -11718,7 +11718,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without already knowing the repo value."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER outputs 'repositories[].name' which is the repository name needed for the 'repo' input, and requires no inputs."
   }
  },
  "d6bcce55e776e4a3571bb7a33541edd6630132e8": {
@@ -11750,7 +11750,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_SEARCH_REPOSITORIES outputs 'items[].name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with only a search query."
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs 'items[].name' (string) which is the repository name, valid for the 'repo' input of GITHUB_DELETE_AUTOLINK_REFERENCE."
   }
  },
  "d887eaa68a23694cc452eac67bdc6614338892eb": {
@@ -11782,7 +11782,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name (string) which is a repository name matching CONSUMER's repo requirement, and PRODUCER can be called with just username."
+   "reason": "PRODUCER outputs repositories[].name (string) which matches CONSUMER's repo requirement (repository name), and PRODUCER only needs username which doesn't include repo."
   }
  },
  "d8bf5e9230809791e632bfd490c7dcc9e95e7914": {
@@ -11806,7 +11806,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER outputs organizations[].login which is the organization name needed for org, and requires no inputs."
+   "reason": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER outputs organizations[].login which is the organization name string needed for org, and requires no inputs."
   }
  },
  "d9aab680ebbec75edc681132c4251c70f9af7fbc": {
@@ -11913,7 +11913,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a valid owner identifier, and PRODUCER only requires org to be called."
+   "reason": "PRODUCER outputs repositories[].owner.login (string) which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "db6ecbd8285c7ef9079183f16bcb080189e968b3": {
@@ -12090,7 +12090,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing that specific owner value."
+   "reason": "GITHUB_LIST_REPOSITORIES_FOR_A_USER outputs repositories[].owner.login which is the username/organization name needed for the owner parameter."
   }
  },
  "e0535cd77a97410cffedd1adbe0e78d999dde606": {
@@ -12282,7 +12282,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, matching the 'repo' input requirement, and can be called with owner and repo already known."
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name, valid for the 'repo' input of GITHUB_LIST_PULL_REQUESTS_FILES."
   }
  },
  "e30c0d522187e4ff639a55a918f0d43ebf9216ac": {
@@ -12400,7 +12400,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_REPOSITORY_OWNER outputs 'login' (string) which matches the owner account name needed by GITHUB_GET_A_BRANCH, and can be called with just a login input."
+   "reason": "GITHUB_GET_REPOSITORY_OWNER outputs 'login' field (string) that matches the required 'owner' input type, and can be called with just a login without needing to know the owner beforehand."
   }
  },
  "e49a0e699eab7aa197278e46dc45d9d7e8b0502a": {
@@ -12464,7 +12464,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing that specific owner value."
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].owner.login which is the username/organization name needed for the owner parameter."
   }
  },
  "e5971696a5abf657f682c8189535cf5b2283ee40": {
@@ -12810,7 +12810,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs repositories[].name which is the repository name, and can be called without knowing the repo value."
+   "reason": "PRODUCER outputs repositories[].name which is the repository name needed for repo input, and can be called with just username."
   }
  },
  "ecb515000bd49427329aeb3e0271e69b52825b3e": {
@@ -12834,7 +12834,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string), which is the repository name needed for the 'repo' input."
+   "reason": "GITHUB_GET_A_REPOSITORY outputs 'name' (string) which is the repository name needed for the 'repo' input, and the producer's required inputs (owner, repo) don't create a circular dependency since it already knows the repo name to call itself."
   }
  },
  "ecf417e3b91bbe2a41c4521c49a9af3b200fec2c": {
@@ -12858,7 +12858,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].owner.login which is the username/organization name needed for the owner parameter, and can be called without already knowing the owner."
+   "reason": "GITHUB_SEARCH_REPOSITORIES outputs items[].owner.login which is the username/organization name needed for the owner parameter."
   }
  },
  "edbafdf391231a94c8120cc28b8bdeccd28b99bf": {
@@ -12928,7 +12928,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs repositories[].name which is a repository name string matching the 'repo' input requirement, and can be called without already knowing the repo value."
+   "reason": "GITHUB_LIST_ORGANIZATION_REPOSITORIES outputs 'repositories[].name' which is the repository name needed for the 'repo' input, and can be called with just an org name."
   }
  },
  "ef1c707135e9282121ebfcfb84a1b1f2c4dd3413": {
@@ -12936,7 +12936,7 @@
   "kind": "verify",
   "result": {
    "verdict": "no",
-   "reason": "GITHUB_GET_A_BRANCH outputs a branch name, not a tag name; branches and tags are different Git entities."
+   "reason": "GITHUB_GET_A_BRANCH outputs branch information including 'name' field for branches, but tags and branches are different Git entities."
   }
  },
  "ef32f67057c8ec3c6896234fe6259c4c23269b84": {
@@ -13439,7 +13439,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs owner.login (string) which is a valid owner identifier, though PRODUCER requires owner as input which creates circularity for discovering new owners."
+   "reason": "PRODUCER outputs owner.login (string) which is a username/login that can serve as the owner parameter for CONSUMER."
   }
  },
  "f9318840b1eb3db15e8f10bb7911b267beb0ce96": {
@@ -13479,7 +13479,7 @@
   "kind": "verify",
   "result": {
    "verdict": "yes",
-   "reason": "PRODUCER outputs 'repositories[].owner.login' which is the account owner login and matches the 'owner' input requirement (a string identifier for the account owner)."
+   "reason": "PRODUCER outputs 'repositories[].owner.login' which is the account owner login string that matches CONSUMER's 'owner' input requirement, and PRODUCER requires no inputs."
   }
  },
  "f9c2511d32da62b919d08821131d7d2949eeed2c": {
