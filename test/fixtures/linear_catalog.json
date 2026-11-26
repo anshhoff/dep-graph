@@ -1,0 +1,653 @@
+{
+ "tools": [
+  {
+   "slug": "LINEAR_LIST_LINEAR_TEAMS",
+   "name": "Linear_List_Linear_Teams",
+   "description": "List teams",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "teams": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "key": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_LIST_LINEAR_PROJECTS",
+   "name": "Linear_List_Linear_Projects",
+   "description": "List projects",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "teamId": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "projects": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_LIST_LINEAR_ISSUES",
+   "name": "Linear_List_Linear_Issues",
+   "description": "List issues",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "first": {
+      "type": "integer"
+     }
+    },
+    "required": []
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "issues": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "identifier": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "assignee": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "name": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_LIST_LINEAR_USERS",
+   "name": "Linear_List_Linear_Users",
+   "description": "List users",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "users": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "email": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_LIST_LINEAR_STATES",
+   "name": "Linear_List_Linear_States",
+   "description": "List workflow states for a team",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "teamId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "teamId"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "states": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_LIST_LINEAR_LABELS",
+   "name": "Linear_List_Linear_Labels",
+   "description": "List labels",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "teamId": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "labels": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_CREATE_LINEAR_ISSUE",
+   "name": "Linear_Create_Linear_Issue",
+   "description": "Create an issue",
+   "tags": [
+    "createHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "teamId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "assigneeId": {
+      "type": "string"
+     },
+     "stateId": {
+      "type": "string"
+     },
+     "labelIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "teamId",
+     "title"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "identifier": {
+        "type": "string"
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_UPDATE_ISSUE",
+   "name": "Linear_Update_Issue",
+   "description": "Update an issue",
+   "tags": [
+    "updateHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "issueId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "stateId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "issueId"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_CREATE_LINEAR_COMMENT",
+   "name": "Linear_Create_Linear_Comment",
+   "description": "Comment on an issue",
+   "tags": [
+    "createHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "issueId": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "issueId",
+     "body"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_DELETE_LINEAR_ISSUE",
+   "name": "Linear_Delete_Linear_Issue",
+   "description": "Delete issue",
+   "tags": [
+    "destructiveHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "issue_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "issue_id"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {}
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_GET_LINEAR_ISSUE",
+   "name": "Linear_Get_Linear_Issue",
+   "description": "Get issue",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "issue_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "issue_id"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_REMOVE_ISSUE_LABEL",
+   "name": "Linear_Remove_Issue_Label",
+   "description": "Remove a label from an issue",
+   "tags": [
+    "destructiveHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "issue_id": {
+      "type": "string"
+     },
+     "label_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "issue_id",
+     "label_id"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {}
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "slug": "LINEAR_GET_CYCLES_BY_TEAM_ID",
+   "name": "Linear_Get_Cycles_By_Team_Id",
+   "description": "Get cycles",
+   "tags": [
+    "readOnlyHint"
+   ],
+   "toolkit": {
+    "slug": "linear"
+   },
+   "inputParameters": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "outputParameters": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "properties": {
+       "cycles": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "number": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "successful": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "LINEAR_LIST_ATTACHMENTS",
+    "description": "List attachments of an issue",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "issue_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "issue_id"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "LINEAR_DOWNLOAD_ATTACHMENT",
+    "description": "Download",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "attachment_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "attachment_id"
+     ]
+    }
+   }
+  }
+ ]
+}
