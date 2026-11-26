@@ -135,13 +135,13 @@ function bestLeaf(producer: ToolInfo, param: Param, entity: string[]): LeafHit |
       if (!fq) continue;
       // Objects without a name of their own are the producer's resource.
       const own = !leaf.containers.length;
-      const lists = own ? [producer.head] : leaf.containers;
+      const lists = own ? [producer.head, producer.fullHead] : leaf.containers;
       const ch = containerQuality(entity, lists);
       if (!ch) continue;
       // A shallow, plainly named list (`comments[]`) is still qualified by the tool that returns it.
       let qualifiers = ch.qualifiers;
       if (!own && !qualifiers.length && leaf.depth <= 1) {
-        const viaHead = containerQuality(entity, [producer.head]);
+        const viaHead = containerQuality(entity, [producer.head, producer.fullHead]);
         if (viaHead) qualifiers = viaHead.qualifiers;
       }
       consider(fq * ch.quality * depthWeight(leaf), leaf, ch.quality === 1 && fq === 1 && leaf.primary, qualifiers);
@@ -161,7 +161,7 @@ function bestLeaf(producer: ToolInfo, param: Param, entity: string[]): LeafHit |
   if (param.form === "bare" && param.tokens.length === 1) {
     for (const leaf of producer.leavesByField.get(param.tokens[0]) ?? []) {
       if (leaf.field.length !== 1 || /object|boolean/.test(leaf.type)) continue;
-      const ch = containerQuality(entity, leaf.containers.length ? [...leaf.containers, producer.head] : [producer.head]);
+      const ch = containerQuality(entity, leaf.containers.length ? [...leaf.containers, producer.head] : [producer.head, producer.fullHead]);
       if (ch) consider(0.9 * ch.quality * depthWeight(leaf), leaf, false, ch.qualifiers);
     }
   }
@@ -225,7 +225,7 @@ export function inferNeeds(catalog: Catalog, opts: MatchOptions = DEFAULT_OPTION
       if (!entity.length) continue;
       if (namesNewResource(consumer, param, entity)) continue;
 
-      const sigKey = `${entity.join(" ")}#${param.field ?? ""}#${param.form === "self" ? "" : param.name}#${param.field ? "" : param.type + (/\bnumber\b|\bid\b/i.test(param.description) ? "n" : "")}`;
+      const sigKey = `${entity.join(" ")}${param.altEntity ? "/" + param.altEntity.join(" ") : ""}#${param.field ?? ""}#${param.form === "self" ? "" : param.name}#${param.field ? "" : param.type + (/\bnumber\b|\bid\b/i.test(param.description) ? "n" : "")}`;
       if (!leafCache.has(sigKey)) leafCache.set(sigKey, new Map());
       const cache = leafCache.get(sigKey)!;
 
@@ -240,6 +240,10 @@ export function inferNeeds(catalog: Catalog, opts: MatchOptions = DEFAULT_OPTION
         let hit = cache.get(p.slug);
         if (hit === undefined) {
           hit = bestLeaf(p, param, entity);
+          if (param.altEntity) {
+            const alt = bestLeaf(p, param, param.altEntity);
+            if (alt && (!hit || alt.quality > hit.quality)) hit = alt;
+          }
           if (!hit && (p.isLister || (p.isCreator && p.opaqueOutput))) {
             // Output schema is missing or untyped here: fall back to "lists/creates exactly this entity".
             const ch = containerQuality(entity, [p.head]);

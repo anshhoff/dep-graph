@@ -20,6 +20,8 @@ export interface Param {
   field: string | null;
   /** suffix: `issue_number`; bare: `repo`; self: `id` (entity is the tool's own resource). */
   form: "suffix" | "bare" | "self";
+  /** Alternative spelling of the entity, e.g. "code of conduct" for a tool whose head is just "code". */
+  altEntity?: string[];
   /** False when the parameter can never be an entity reference (booleans, enums, free text ...). */
   referential: boolean;
 }
@@ -42,6 +44,8 @@ export interface ToolInfo {
   service: string;
   verb: string;
   head: string[];
+  /** Head including an "of" phrase (CODE_OF_CONDUCT -> code of conduct); equals head otherwise. */
+  fullHead: string[];
   scope: string[];
   tokens: Set<string>;
   isReader: boolean;
@@ -100,6 +104,12 @@ const FREE_INPUT = new Set([
   "target", "source", "base", "head", "from", "to", "id", "number", "duration", "interval", "timeout",
   "width", "height", "level", "category", "topic", "homepage", "website", "bio", "company", "blog",
 ]);
+
+/** API-flavour words in slugs that never name the resource (…_GRAPH_QL, …_REST, …_STUBBED). */
+const TECHNICAL = new Set(["graph", "ql", "graphql", "rest", "api", "stubbed", "v1", "v2", "v3"]);
+
+/** Verbs that always create something new. Weaker ones (start, open, request) defer to the catalog's hints. */
+const STRONG_CREATE = new Set(["create", "add", "post", "new", "insert", "register", "upload", "generate", "fork", "duplicate", "copy", "clone", "draft", "compose", "make"]);
 
 const PAGINATION = /^(page|per_?page|page_?size|limit|offset|cursor|after|before|first|last|sort|order|direction|since|until|max_?results|page_?token|next_?token|start_?cursor)$/i;
 
@@ -197,7 +207,7 @@ function collectLeaves(root: any, defs: Record<string, any>): Leaf[] {
   return leaves;
 }
 
-function classifyParam(name: string, schema: any, required: boolean, head: string[]): Param {
+function classifyParam(name: string, schema: any, required: boolean, head: string[], fullHead: string[], destructive: boolean): Param {
   const tokens = words(name);
   const type = Array.isArray(schema?.type) ? schema.type.join("|") : String(schema?.type ?? schema?.items?.type ?? "any");
   const description = String(schema?.description ?? "");
@@ -211,9 +221,15 @@ function classifyParam(name: string, schema: any, required: boolean, head: strin
   if (ID_FIELDS.has(last)) {
     if (tokens.length === 1) {
       // `id`, `name`, `number` on their own refer to the tool's own resource.
-      return { ...base, entity: head, field: last, form: "self", referential: head.length > 0 };
+      return { ...base, entity: head, field: last, form: "self", referential: head.length > 0, altEntity: fullHead.length > head.length ? fullHead : undefined };
     }
     return { ...base, entity: tokens.slice(0, -1), field: last, form: "suffix" };
+  }
+  // Deleting `emails` / `account_urls` means deleting items that already exist on the tool's resource,
+  // so a lister of that resource can supply them, even though such names are normally free input.
+  const namesDeletedItems = destructive && required && /string|array/.test(type) && tokens.some((t) => head.includes(t));
+  if (namesDeletedItems && FREE_INPUT.has(last)) {
+    return { ...base, entity: head, field: last, form: "self", referential: true };
   }
   if (tokens.every((t) => FREE_INPUT.has(t)) || tokens.some((t) => PREPOSITIONS.has(t))) return { ...base, referential: false };
   if (FREE_INPUT.has(last) && tokens.length > 1) return { ...base, referential: false };
@@ -277,12 +293,21 @@ export function analyzeCatalog(raw: RawTool[]): Catalog {
     const headRaw = cut < 0 ? rest : rest.slice(0, cut);
     const scopeRaw = cut < 0 ? [] : rest.slice(cut + 1);
     // Drop filler and the toolkit's own name (LINEAR_LIST_LINEAR_TEAMS is about teams).
-    const norm = (xs: string[]) => words(xs.filter((x) => !ARTICLES.has(x) && !PREPOSITIONS.has(x) && x !== prefix.toLowerCase()).join(" "));
+    const norm = (xs: string[]) =>
+      words(xs.filter((x) => !ARTICLES.has(x) && !PREPOSITIONS.has(x) && x !== prefix.toLowerCase()).join(" ")).filter((w) => !TECHNICAL.has(w));
     const head = norm(headRaw);
     const scope = norm(scopeRaw);
+    // "code of conduct" is one noun; keep the "of" phrase as an alternative reading of the head.
+    let fullHead = head;
+    if (cut >= 0 && rest[cut] === "of" && head.length) {
+      const ofTail = rest.slice(cut + 1);
+      const next = ofTail.findIndex((x) => PREPOSITIONS.has(x));
+      fullHead = [...head, "of", ...norm(next < 0 ? ofTail : ofTail.slice(0, next))];
+    }
 
     const isDestructive = DELETE_VERBS.has(verb) || (hint("destructiveHint") && !READ_VERBS.has(verb) && !CREATE_VERBS.has(verb));
-    const isCreator = !isDestructive && (CREATE_VERBS.has(verb) || (hint("createHint") && !READ_VERBS.has(verb)));
+    const weakCreate = CREATE_VERBS.has(verb) && !STRONG_CREATE.has(verb) && hint("updateHint") && !hint("createHint");
+    const isCreator = !isDestructive && !weakCreate && (CREATE_VERBS.has(verb) || (hint("createHint") && !READ_VERBS.has(verb)));
     const isReader = !isDestructive && !isCreator && (READ_VERBS.has(verb) || hint("readOnlyHint"));
     const isUpdater = !isDestructive && !isCreator && !isReader;
 
@@ -307,7 +332,7 @@ export function analyzeCatalog(raw: RawTool[]): Catalog {
 
     const props: Record<string, any> = inputSchema.properties ?? {};
     const requiredList: string[] = Array.isArray(inputSchema.required) ? inputSchema.required : [];
-    const params = Object.entries(props).map(([name, schema]) => classifyParam(name, schema, requiredList.includes(name), head));
+    const params = Object.entries(props).map(([name, schema]) => classifyParam(name, schema, requiredList.includes(name), head, fullHead, isDestructive));
 
     tools.push({
       slug,
@@ -316,6 +341,7 @@ export function analyzeCatalog(raw: RawTool[]): Catalog {
       service: serviceOf(t, head, simpleTags),
       verb,
       head,
+      fullHead,
       scope,
       tokens: new Set([...head, ...scope]),
       isReader,
