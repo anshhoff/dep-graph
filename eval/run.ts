@@ -27,6 +27,9 @@
  * say how many were left out. Sample, seed, prompts and judges are unchanged. Every item whose card
  * text changed is re-judged by both judges regardless of its earlier verdict; unchanged cards keep
  * their cached verdicts. First-run results are kept in eval/results.v1.json.
+ * Correction to the amendment: its first version also drew the look-alike controls with the new field
+ * listing, which changed 22/30 controls and (via the shared random stream) 77/80 recall pairs. Controls
+ * are now drawn with the frozen v1 listing (samplingPathsV1), so all samples match the first run.
  *
  * Judgments are cached in eval/judgments.json (committed), so re-running reproduces the numbers
  * offline. Delete that file to re-judge from scratch with your own credentials.
@@ -35,7 +38,7 @@ import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { runGenerator, ROOT, type Edge } from "../test/helpers.ts";
 import { judge, usage, type Proposal, type Verdict } from "./judge.ts";
-import { consumerCard, inputSchemaOf, outputPaths, producerCard, requiredOf, slugOf, type Tool } from "./schema.ts";
+import { consumerCard, inputSchemaOf, producerCard, requiredOf, samplingPathsV1, slugOf, type Tool } from "./schema.ts";
 
 const SEED = 20261127;
 const STRATA: Record<string, number> = { lookup: 60, create: 30, context: 30 };
@@ -115,7 +118,7 @@ async function main() {
   const precisionSample = Object.entries(STRATA).flatMap(([kind, n]) => sample(byKind.get(kind) ?? [], n, edgeKey, rng).map((e) => ({ ...e, stratum: kind })));
 
   const lastToken = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).pop() ?? "";
-  const leafNames = new Map(tools.map((t) => [slugOf(t), new Set(outputPaths(t, 400).map((p) => p.split(":")[0].split(".").pop()!.replace(/\[\]$/, "").toLowerCase()))]));
+  const leafNames = new Map(tools.map((t) => [slugOf(t), new Set(samplingPathsV1(t, 400).map((p) => p.split(":")[0].split(".").pop()!.replace(/\[\]$/, "").toLowerCase()))]));
   const lookupPairs = sample([...new Set((byKind.get("lookup") ?? []).map((e) => `${e.to}|${e.label}`))], 1000, (x) => x, rng);
   const controls: { from: string; to: string; label: string }[] = [];
   for (const pair of lookupPairs) {

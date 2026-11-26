@@ -64,6 +64,45 @@ export function outputPaths(t: Tool, limit = 300): string[] {
   return allOutputPaths(t).slice(0, limit);
 }
 
+/**
+ * FROZEN v1 depth-first listing. Used only to draw the look-alike controls, so the pre-registered
+ * sample (and the random stream that the recall sample is drawn from afterwards) stays identical
+ * across amendments. Never shown to the judge; cards use allOutputPaths().
+ */
+export function samplingPathsV1(t: Tool, limit = 70): string[] {
+  const out = t.outputParameters ?? t.output_parameters ?? t.outputSchema ?? {};
+  const defs: Record<string, any> = out.$defs ?? out.definitions ?? {};
+  const root = out.properties?.data ?? out;
+  const paths: string[] = [];
+  const resolve = (s: any, seen: Set<string>): any => {
+    while (s && s.$ref) {
+      const name = String(s.$ref).split("/").pop()!;
+      if (seen.has(name)) return null;
+      seen.add(name);
+      s = defs[name];
+    }
+    return s;
+  };
+  const walk = (raw: any, path: string, depth: number, seen: Set<string>) => {
+    if (paths.length >= limit) return;
+    const s = resolve(raw, seen);
+    if (!s) return;
+    const alts = [...(s.anyOf ?? []), ...(s.oneOf ?? []), ...(s.allOf ?? [])].filter((a: any) => a?.type !== "null");
+    if (alts.length && !s.properties && !s.items) {
+      for (const a of alts) walk(a, path, depth, new Set(seen));
+      return;
+    }
+    if (s.type === "array" || s.items) return walk(s.items, path + "[]", depth, seen);
+    if (s.properties && depth < 4) {
+      for (const [k, v] of Object.entries<any>(s.properties)) walk(v, path ? `${path}.${k}` : k, depth + 1, new Set(seen));
+      return;
+    }
+    if (path && !/^(error|successful)$/.test(path)) paths.push(`${path}: ${Array.isArray(s.type) ? s.type.join("|") : (s.type ?? "any")}`);
+  };
+  walk(root, "", 0, new Set());
+  return [...new Set(paths)];
+}
+
 export function consumerCard(t: Tool, input: string): string {
   const schema = inputSchemaOf(t).properties?.[input] ?? {};
   return [
