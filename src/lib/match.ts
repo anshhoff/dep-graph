@@ -13,7 +13,17 @@ export interface Candidate {
   via: string;
   kind: "list" | "get" | "create" | "other";
   exact: boolean;
+  /** What the match rests on; drives the reported confidence. */
+  evidence: Evidence;
 }
+
+/**
+ * own      the identifier is a field of the producer's main resource (issues[].number)
+ * nested   it is a field of a matching object embedded in the output (repositories[].owner.login)
+ * named    an output field is literally named like the input (head_sha), entity unconfirmed
+ * inferred the output schema says nothing useful; the tool's name says it lists that entity
+ */
+export type Evidence = "own" | "nested" | "named" | "inferred";
 
 export interface Need {
   consumer: string;
@@ -33,6 +43,7 @@ interface LeafHit {
   via: string;
   exact: boolean;
   qualifiers: string[];
+  evidence: Evidence;
 }
 
 /** Expand `pull` -> `pull request` when the catalog only ever uses the compound. */
@@ -123,8 +134,8 @@ const depthWeight = (leaf: Leaf) => (leaf.primary ? 1 : leaf.depth <= 1 ? 0.65 :
 /** Best output leaf of `producer` that can supply (entity, field). */
 function bestLeaf(producer: ToolInfo, param: Param, entity: string[]): LeafHit | null {
   let best: LeafHit | null = null;
-  const consider = (quality: number, leaf: Leaf, exact: boolean, qualifiers: string[]) => {
-    if (quality > 0 && (!best || quality > best.quality)) best = { quality, via: leaf.path, exact, qualifiers };
+  const consider = (quality: number, leaf: Leaf, exact: boolean, qualifiers: string[], evidence: Evidence) => {
+    if (quality > 0 && (!best || quality > best.quality)) best = { quality, via: leaf.path, exact, qualifiers, evidence };
   };
 
   // (1) A field on an object that is the entity: issues[].number for `issue_number`.
@@ -144,7 +155,7 @@ function bestLeaf(producer: ToolInfo, param: Param, entity: string[]): LeafHit |
         const viaHead = containerQuality(entity, [producer.head, producer.fullHead]);
         if (viaHead) qualifiers = viaHead.qualifiers;
       }
-      consider(fq * ch.quality * depthWeight(leaf), leaf, ch.quality === 1 && fq === 1 && leaf.primary, qualifiers);
+      consider(fq * ch.quality * depthWeight(leaf), leaf, ch.quality === 1 && fq === 1 && leaf.primary, qualifiers, leaf.primary && fq >= 0.8 ? "own" : "nested");
     }
   }
 
@@ -153,7 +164,7 @@ function bestLeaf(producer: ToolInfo, param: Param, entity: string[]): LeafHit |
     const last = param.tokens[param.tokens.length - 1];
     for (const leaf of producer.leavesByField.get(last) ?? []) {
       if (leaf.field.length !== param.tokens.length || /object/.test(leaf.type)) continue;
-      if (leaf.field.every((t, i) => t === param.tokens[i])) consider(0.65 * depthWeight(leaf), leaf, false, []);
+      if (leaf.field.every((t, i) => t === param.tokens[i])) consider(0.65 * depthWeight(leaf), leaf, false, [], "named");
     }
   }
 
@@ -162,7 +173,7 @@ function bestLeaf(producer: ToolInfo, param: Param, entity: string[]): LeafHit |
     for (const leaf of producer.leavesByField.get(param.tokens[0]) ?? []) {
       if (leaf.field.length !== 1 || /object|boolean/.test(leaf.type)) continue;
       const ch = containerQuality(entity, leaf.containers.length ? [...leaf.containers, producer.head] : [producer.head, producer.fullHead]);
-      if (ch) consider(0.9 * ch.quality * depthWeight(leaf), leaf, false, ch.qualifiers);
+      if (ch) consider(0.9 * ch.quality * depthWeight(leaf), leaf, false, ch.qualifiers, leaf.primary ? "own" : "nested");
     }
   }
   return best;
@@ -247,7 +258,7 @@ export function inferNeeds(catalog: Catalog, opts: MatchOptions = DEFAULT_OPTION
           if (!hit && (p.isLister || (p.isCreator && p.opaqueOutput))) {
             // Output schema is missing or untyped here: fall back to "lists/creates exactly this entity".
             const ch = containerQuality(entity, [p.head]);
-            if (ch) hit = { quality: (p.opaqueOutput ? 0.55 : 0.42) * ch.quality, via: "(inferred from tool name)", exact: false, qualifiers: ch.qualifiers };
+            if (ch) hit = { quality: (p.opaqueOutput ? 0.55 : 0.42) * ch.quality, via: "(inferred from tool name)", exact: false, qualifiers: ch.qualifiers, evidence: "inferred" };
           }
           cache.set(p.slug, hit ?? null);
         }
@@ -267,7 +278,7 @@ export function inferNeeds(catalog: Catalog, opts: MatchOptions = DEFAULT_OPTION
         const extras = [...p.tokens].filter((t) => !entity.includes(t) && !consumer.tokens.has(t) && !p.scopeNouns.has(t)).length;
         const flagship = (p.important ? 1.08 : 1) * (1 - 0.03 * Math.min(extras, 5)) * (p.deprecated && !consumer.deprecated ? 0.7 : 1);
         const score = hit.quality * KIND_WEIGHT[kind] * qualifier * flagship * (0.4 + 0.25 * ctx + 0.2 * compat + 0.15 * coverage) + mention;
-        scored.push({ producer: p.slug, score: Number(score.toFixed(4)), via: hit.via, kind, exact: hit.exact });
+        scored.push({ producer: p.slug, score: Number(score.toFixed(4)), via: hit.via, kind, exact: hit.exact, evidence: hit.evidence });
       }
       if (!scored.length) continue;
       pending.push({
@@ -313,7 +324,8 @@ export function selectHeuristic(need: Need, opts: MatchOptions = DEFAULT_OPTIONS
     const c = need.candidates[0];
     return c && c.exact && c.kind === "list" && c.score >= 0.6 ? [c] : [];
   }
-  const limit = need.hub ? Math.min(2, opts.maxReaders) : opts.maxReaders;
+  // Context inputs (owner, repo, org) get one canonical lookup; generate.ts picks the same one toolkit-wide.
+  const limit = need.hub ? 1 : opts.maxReaders;
   const picked = readers.filter((c) => c.score >= floor).slice(0, limit);
   if (need.required && !need.hub) {
     const creators = need.candidates

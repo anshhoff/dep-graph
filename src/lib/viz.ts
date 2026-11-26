@@ -10,7 +10,7 @@ export function renderHtml(graph: Graph): string {
   const data = {
     toolkit: graph.toolkit,
     nodes: graph.nodes.map((n) => [n.id, n.service, n.user_inputs]),
-    edges: graph.edges.map((e) => [index.get(e.from), index.get(e.to), e.label, e.via, e.confidence, e.source === "llm" ? 1 : 0]),
+    edges: graph.edges.map((e) => [index.get(e.from), index.get(e.to), e.label, e.via, e.confidence, e.source === "llm" ? 1 : 0, e.kind, e.filters ?? []]),
   };
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const title = `${graph.toolkit} tool dependency graph`.replace(/[<>&"]/g, "");
@@ -70,7 +70,7 @@ const TEMPLATE = `<!doctype html>
 <aside id="left">
   <input id="q" type="search" placeholder="Search tools or fields (e.g. issue_number)">
   <select id="svc"></select>
-  <label class="check"><input id="hubs" type="checkbox"> <span>show ubiquitous inputs (<span id="hubNames"></span>)</span></label>
+  <label class="check"><input id="hubs" type="checkbox"> <span>show context inputs (<span id="hubNames"></span>)</span></label>
   <div id="list"></div>
 </aside>
 <main>
@@ -82,17 +82,15 @@ const TEMPLATE = `<!doctype html>
 <script>
 const DATA = __DATA__;
 const N = DATA.nodes.map((n, i) => ({ i, id: n[0], svc: n[1], ask: n[2], x: 0, y: 0, vx: 0, vy: 0, inE: [], outE: [] }));
-const E = DATA.edges.map((e) => ({ s: e[0], t: e[1], label: e[2], via: e[3], conf: e[4], llm: e[5] }));
+const E = DATA.edges.map((e) => ({ s: e[0], t: e[1], label: e[2], via: e[3], conf: e[4], llm: e[5], kind: e[6], filters: e[7] }));
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $ = (id) => document.getElementById(id);
 /** Create an element; text always goes through textContent. */
 function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
 
-// Inputs nearly every tool needs (owner, repo, ...) would drown the picture: hidden unless asked for.
-const labelCount = {};
-for (const e of E) labelCount[e.label] = (labelCount[e.label] || 0) + 1;
-const HUB = new Set(Object.keys(labelCount).filter((l) => labelCount[l] > Math.max(40, E.length * 0.06)));
-for (const e of E) { e.hub = HUB.has(e.label); N[e.s].outE.push(e); N[e.t].inE.push(e); }
+// Context inputs nearly every tool needs (owner, repo, ...) would drown the picture: hidden unless asked for.
+const HUB = new Set(E.filter((e) => e.kind === 'context').map((e) => e.label));
+for (const e of E) { e.hub = e.kind === 'context'; N[e.s].outE.push(e); N[e.t].inE.push(e); }
 
 const services = [...new Set(N.map((n) => n.svc))].sort();
 const hue = {}; services.forEach((s, i) => (hue[s] = Math.round((i * 137.508) % 360)));
@@ -200,7 +198,12 @@ function select(n, centreOn) {
   if (!labs.length) box.append(el('div', 'empty', 'No precursor tools.'));
   for (const l of labs) {
     const row = el('div', 'row'); row.append(el('span', 'lab in', l), ' ', el('span', 'meta', 'from'));
-    for (const e of byLabel[l].sort((a, b) => b.conf - a.conf)) { const d = el('div'); d.append(toolLink(e.s), ' ', el('span', 'meta', e.via + ' · ' + e.conf.toFixed(2) + (e.llm ? ' · llm' : ''))); row.append(d); }
+    for (const e of byLabel[l].sort((a, b) => (a.kind === 'create') - (b.kind === 'create') || b.conf - a.conf)) {
+      const d = el('div');
+      d.append(toolLink(e.s), ' ', el('span', 'meta', (e.kind === 'create' ? 'creates new · ' : '') + e.via + ' · ' + e.conf.toFixed(2) + (e.llm ? ' · llm' : '')));
+      if (e.filters && e.filters.length) d.append(el('div', 'meta', 'narrow by: ' + e.filters.join(', ')));
+      row.append(d);
+    }
     box.append(row);
   }
 

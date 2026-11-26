@@ -63,6 +63,8 @@ export interface ToolInfo {
   leaves: Leaf[];
   leavesByField: Map<string, Leaf[]>;
   opaqueOutput: boolean;
+  /** Optional inputs a lister can narrow its results by (head, base, state ...), for "list then pick" plans. */
+  filterParams: string[];
 }
 
 const LIST_VERBS = new Set(["list", "search", "find", "query", "browse", "enumerate", "fetch", "scan", "discover"]);
@@ -111,7 +113,7 @@ const TECHNICAL = new Set(["graph", "ql", "graphql", "rest", "api", "stubbed", "
 /** Verbs that always create something new. Weaker ones (start, open, request) defer to the catalog's hints. */
 const STRONG_CREATE = new Set(["create", "add", "post", "new", "insert", "register", "upload", "generate", "fork", "duplicate", "copy", "clone", "draft", "compose", "make"]);
 
-const PAGINATION = /^(page|per_?page|page_?size|limit|offset|cursor|after|before|first|last|sort|order|direction|since|until|max_?results|page_?token|next_?token|start_?cursor)$/i;
+export const PAGINATION = /^(page|per_?page|page_?size|limit|offset|cursor|after|before|first|last|sort|order|direction|since|until|max_?results|page_?token|next_?token|start_?cursor)$/i;
 
 function detectPrefix(tools: RawTool[]): string {
   const counts = new Map<string, number>();
@@ -357,6 +359,16 @@ export function analyzeCatalog(raw: RawTool[]): Catalog {
       leaves,
       leavesByField,
       opaqueOutput: leaves.length === 0,
+      filterParams: Object.entries(props)
+        .filter(([name, schema]) => !requiredList.includes(name) && !PAGINATION.test(name) && !/object/.test(String(schema?.type)) && !name.includes("__"))
+        .filter(([name, schema]) => {
+          const d = String(schema?.description ?? "");
+          // Trust the description when there is one; otherwise fall back to "looks like an entity reference".
+          if (d) return /\b(filter|filters|limit results|only (show|return|include|list)|returns? only|restrict|narrow)/i.test(d);
+          return params.find((p) => p.name === name)?.referential ?? false;
+        })
+        .map(([name]) => name)
+        .slice(0, 8),
     });
   }
 
